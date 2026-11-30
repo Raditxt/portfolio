@@ -6,11 +6,13 @@
 import { OrbitControls } from "@react-three/drei/core/OrbitControls";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import dynamic from "next/dynamic";
-import { useLayoutEffect, useRef, useState } from "react";
+import { type ComponentType, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { ACESFilmicToneMapping, type OrthographicCamera } from "three";
+import { BENDA, type BendaId } from "@/kamar/benda";
 import { intensitasR128 } from "@/kamar/cahaya";
 import { frustumIso, HOME, OFFSET_KAMERA } from "@/kamar/kamera";
 import { PAL } from "@/kamar/palet";
+import { BendaInteraktif, Picking } from "./BendaInteraktif";
 import { HP } from "./HP";
 import { Jendela } from "./Jendela";
 import { Jubah } from "./Jubah";
@@ -26,6 +28,7 @@ import { PetaEkspedisi } from "./PetaEkspedisi";
 import { PotHerba } from "./PotHerba";
 import { RakGrimoire } from "./RakGrimoire";
 import { RakPedang } from "./RakPedang";
+import { Sheet } from "./Sheet";
 import { Shell } from "./Shell";
 import { TongkatKristal } from "./TongkatKristal";
 import { TongPeti } from "./TongPeti";
@@ -48,6 +51,14 @@ const SORE = {
   tanah: "#2A2018",
   hemi: 0.55,
   exposure: 1.05,
+};
+
+const KOMPONEN_BENDA: Record<BendaId, ComponentType> = {
+  jendela: Jendela,
+  petaEkspedisi: PetaEkspedisi,
+  laptop: Laptop,
+  rakGrimoire: RakGrimoire,
+  hp: HP,
 };
 
 function KameraIso() {
@@ -73,9 +84,20 @@ function TandaSiap({ siap }: { siap: () => void }) {
 
 export default function Kamar() {
   const [siap, setSiap] = useState(false);
+  const [hover, setHover] = useState<BendaId | null>(null);
+  const [terbuka, setTerbuka] = useState<BendaId | null>(null);
+  const label = useRef(new Map<BendaId, HTMLButtonElement | null>());
+
+  const tutup = useCallback(() => {
+    if (terbuka === null) return;
+    setTerbuka(null);
+    label.current.get(terbuka)?.focus({ preventScroll: true });
+  }, [terbuka]);
+  const klikCanvas = useCallback((benda: BendaId | null) => (benda ? setTerbuka(benda) : tutup()), [tutup]);
+
   return (
     <div
-      aria-label="Kamar 3D Raditya di benteng saat senja. Seret untuk memutar."
+      aria-label="Raditya's 3D room in a fortress at dusk. Drag to rotate, click an object to open a section."
       data-kamar-siap={siap ? "" : undefined}
       style={{ position: "fixed", inset: 0, width: "100vw", height: "100dvh", touchAction: "none", background: PAL.obsidian }}
     >
@@ -84,6 +106,8 @@ export default function Kamar() {
         orthographic
         shadows="percentage"
         dpr={[1, 2]}
+        // isolate: z-index Label tidak bersaing dengan Sheet. clip: fokus ke Label di luar layar tidak menggulung canvas.
+        style={{ isolation: "isolate", overflow: "clip" }}
         camera={{
           position: [HOME[0] + OFFSET_KAMERA[0], HOME[1] + OFFSET_KAMERA[1], HOME[2] + OFFSET_KAMERA[2]],
           near: 0.1,
@@ -124,13 +148,27 @@ export default function Kamar() {
         />
         <directionalLight color="#b9a7ff" intensity={intensitasR128(0.4)} position={[10, 8, 8]} />
         <Shell />
-        <Jendela />
-        <PetaEkspedisi />
+        <Picking setHover={setHover} klik={klikCanvas}>
+          {BENDA.map((benda) => {
+            const Benda = KOMPONEN_BENDA[benda];
+            return (
+              <BendaInteraktif
+                key={benda}
+                benda={benda}
+                aktif={benda === hover || benda === terbuka}
+                buka={setTerbuka}
+                setHover={setHover}
+                refLabel={(el) => {
+                  label.current.set(benda, el);
+                }}
+              >
+                <Benda />
+              </BendaInteraktif>
+            );
+          })}
+        </Picking>
         <Meja />
         <Kursi />
-        <Laptop />
-        <HP />
-        <RakGrimoire />
         <Panji />
         <RakPedang />
         <Jubah />
@@ -143,6 +181,7 @@ export default function Kamar() {
         <Kasur />
         <TandaSiap siap={() => setSiap(true)} />
       </Canvas>
+      {terbuka && <Sheet benda={terbuka} tutup={tutup} />}
       {StatsPreview && <StatsPreview />}
     </div>
   );

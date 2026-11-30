@@ -1,0 +1,10 @@
+/* Disalin dari .hotspot prototipe. Tambatan: tepi bawah di titik HOT (keputusan A3); left/top = offset di DATA_BENDA. */
+.label { position: absolute; transform: translate(-50%, calc(-100% - 4px)); display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border-radius: var(--shape-sm); border: 1px solid var(--md-outline-variant); cursor: pointer; background: var(--md-surface-container-high); color: var(--md-on-surface); font: 500 13px/18px var(--font); letter-spacing: .1px; white-space: nowrap; transition: background .2s; }
+.titik { width: 8px; height: 8px; border-radius: 50%; background: var(--md-primary); position: relative; }
+.titik::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--md-primary); animation: ping 1.8s ease-out infinite; }
+.aktif { background: var(--md-primary); color: var(--md-on-primary); border-color: var(--md-primary); }
+.aktif .titik { background: var(--md-on-primary); }
+/* Label ikut terangkat bersama Benda: tanpa ini tepi bawahnya lepas dari kursor dan berkedip. */
+.aktif::before { content: ""; position: absolute; inset: 0 0 -12px; }
+@keyframes ping { from { transform: scale(.6); opacity: .9 } to { transform: scale(1.9); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .titik::after { animation: none; } }

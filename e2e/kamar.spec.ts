@@ -43,6 +43,7 @@ test.describe("HP", () => {
 test("kamera berhenti di batas putar: drag lebih jauh tidak mengubah pandangan", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   test.setTimeout(60_000); // tiga kali menunggu damping selesai
+  await page.emulateMedia({ reducedMotion: "reduce" }); // ping Label mati, supaya screenshot bisa identik
   await page.goto("/kamar");
   await page.locator(SIAP).waitFor();
   const awal = await screenshotDiam(page);
