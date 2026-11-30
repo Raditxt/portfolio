@@ -12,5 +12,125 @@ Belum ada animasi intro atau siklus waktu.
 - [ ] Sheet dari samping di desktop, dari bawah di HP
 - [ ] E2E mengklik kelima Benda
 
-## Catatan
-Isi saat grilling: keputusan, asumsi, dan seam yang disepakati.
+## Catatan (grilling 30 Nov 2026, Lead + Raditya)
+**Masalah:** recruiter membuka `/` dan harus sampai ke Project/Kontak dalam
+beberapa detik tanpa belajar cara "main". Label selalu terlihat.
+
+**Pembagian sesi:**
+- s1: Label, hover angkat, klik Label/Benda → Sheet, tutup, e2e.
+- s2: fokus/zoom kamera + offset view (FOCUS, zoom 1.9/1.5, offX 210 dari
+  prototipe) dan kick (lompat saat klik).
+
+**Keputusan:**
+1. Label = `<Html>` drei (deep import `@react-three/drei/core/Html`), tanpa
+   occlusion, posisi dari `HOT` prototipe. Isinya `<button>` dengan nama
+   aksesibel bahasa Inggris (mis. "Open Projects"). Urutan Tab = `ORDER`.
+2. Sheet dibangun sendiri tanpa library, memakai `<dialog>` native yang dibuka
+   dengan `.show()` (non-modal; Kamar tetap bisa diputar). `aria-labelledby` →
+   `<h2>`, eyebrow "<Benda> · <Section>". Tombol tutup `<button aria-label="Close">`.
+   CSS disalin dari `.sheet` prototipe: samping 420px di desktop, bottom sheet
+   ≤720px (max-height 64%, handle), tanpa transisi saat prefers-reduced-motion.
+3. Tutup: Escape (ditangani sendiri), tombol Close, klik area kosong di canvas.
+   Fokus kembali ke Label asal. Klik Benda lain saat Sheet terbuka = ganti isi.
+4. Input: hover angkat hanya `pointerType === 'mouse'`, tinggi/durasi dari
+   prototipe. Seret > 6 px = putar, bukan klik.
+5. Isi Sheet: `Daftar.tsx` dipecah jadi komponen per Section, dipakai Daftar
+   dan Sheet. `/list` tidak boleh berubah (dijaga e2e/daftar.spec.ts).
+6. aria-label canvas ditulis ulang dalam bahasa Inggris (prototipe masih ID).
+
+**Seam tes:**
+- Vitest (src/kamar, tanpa React/three): pemetaan Benda → Section, ambang
+  seret 6 px.
+- E2E: Label via `getByRole('button', { name })`, Sheet via
+  `getByRole('dialog')`. Klik Benda di canvas lewat koordinat layar tetap per
+  viewport (1280×720 dan Pixel 7) di fixture e2e. Kamera deterministik karena
+  belum ada intro. Fixture diperbarui di s2.
+
+**File yang boleh diubah:** src/components/Kamar/*, src/kamar/*,
+src/components/Daftar/* (pemecahan per Section), e2e/*, docs/issues/06-benda-sheet.md.
+
+**Ditunda:** deep link `/?s=project` → usulan untuk issue 10. Fokus kamera dan
+kick → s2. Motes dan temuan code-review 05b tetap di luar issue ini.
+
+**Asumsi:** tes perangkat cukup desktop + tablet (keputusan final 30 Nov).
+
+### Keputusan tambahan 30 Nov
+Kalau berbeda dengan teks di atas, bagian ini yang berlaku.
+
+**Koreksi:**
+1. Path deep import yang benar: `@react-three/drei/web/Html` (`core/Html` tidak ada
+   di drei yang terpasang).
+2. Sesi ini dan e2e-nya memakai `/kamar`. `/` masih Daftar sampai issue 10.
+
+**Keputusan:**
+- **A (A3).** Label ditambatkan dengan tepi BAWAH-nya di titik HOT
+  (`translate(-50%, calc(-100% - 4px))`), bukan di tengah. Berlaku untuk semua Label,
+  tanpa kasus khusus. Ukur ulang di Pixel 7 dan 1280×720. Kalau masih ada yang
+  bertumpuk atau terpotong, tambahkan offset layar per Benda sebagai DATA di satu tabel
+  di `src/kamar/benda.ts` (bukan di CSS), lalu laporkan angkanya beserta screenshot.
+  Kelima Benda tetap wajib bisa diklik di kedua viewport.
+  Ditolak: A1 (offset CSS per Label, terikat ke kamera dan rapuh begitu kamera berubah
+  di s2) dan A2 (e2e Pixel 7 hanya 4 Benda, kriteria tidak terpenuhi).
+- **B.** Tanpa duplikasi judul: eyebrow = nama Benda saja ("Laptop"), `<h2>` = judul
+  Section ("Projects").
+- **C.** Nama Benda di UI berbahasa Inggris: Window, Expedition map, Laptop,
+  Grimoire shelf, Phone. Kode tetap pakai nama glosarium.
+- **D.** Benda terangkat 0,12 saat hover dan saat Sheet-nya terbuka, Label emas, tanpa
+  emissive, tanpa redup.
+
+### Urutan kerja F3 s1
+Satu per satu.
+1. Sebutkan asumsimu dan file yang akan disentuh. Tunggu "ok" dari Raditya.
+2. TDD: pemetaan Benda → Section, lalu ambang seret.
+3. Pecah Daftar per Section; jalankan e2e/daftar.spec.ts (harus tetap hijau).
+4. Label (`<Html>`) + hover angkat.
+5. Sheet `<dialog>` + buka/tutup + ganti isi + fokus kembali.
+6. Picking di canvas (klik Benda, klik kosong menutup).
+7. E2E: klik 5 Label dan 5 Benda (desktop + Pixel 7), Escape, tombol Close,
+   Sheet samping vs bawah. Update screenshot baseline hanya kalau Label
+   memang sengaja mengubahnya, dan sebutkan.
+8. `npm test`, `npm run e2e`, `npm run lint`, `npm run typecheck` lulus.
+9. code-review, lalu tulis "Handoff F3 s1 → s2" di akhir issue 06: status,
+   ringkasan, ukuran chunk Kamar sebelum/sesudah, yang ditunda, langkah
+   Raditya berikutnya. Kriteria issue 06 dicentang hanya yang sudah lulus.
+
+### Asumsi yang disetujui 30 Nov
+- Lerp angkat 0,15 per frame di prototipe dibuat setara 60 fps: `1 − 0.85^(dt·60)`.
+  Tanpa ini, di tablet 90 Hz geraknya lebih cepat. Dengan reduced motion, Benda
+  langsung pindah.
+- "Hanya mouse" berlaku untuk hover. Angkat saat Sheet terbuka juga berlaku untuk sentuh.
+- Event pointer dari Label dihentikan, supaya klik Label tidak ikut memutar kamera atau
+  mengenai Benda di bawahnya.
+- Sama seperti prototipe, Dekorasi tidak menghalangi klik Benda.
+- Ambang seret dihitung di `pointerup`: jarak > 6 px berarti putar, tepat 6 px masih klik.
+- Saat Sheet terbuka, fokus pindah ke Close. Saat ditutup, fokus kembali ke Label
+  Section terakhir, juga kalau dibuka lewat klik Benda.
+- Escape berlaku dari mana pun fokus berada.
+- Baseline `kamar-desktop` dan `kamar-hp` akan berubah karena Label. Animasi ping di
+  titik Label tetap ada dan mati saat reduced motion.
+- Tes batas putar membandingkan screenshot identik, jadi dijalankan dengan reduced
+  motion. Isi tesnya tidak diubah.
+
+### Seam yang disetujui 30 Nov
+- Vitest (`src/kamar`): `sectionDariBenda(benda)` dan `adalahSeret(awal, akhir)`.
+- E2E: seperti di "Seam tes" di atas.
+
+### File yang disentuh (disetujui 30 Nov)
+- **Baru:**
+  - `src/kamar/benda.ts`, `benda.test.ts`, `seret.ts`, `seret.test.ts`
+  - `src/components/Kamar/BendaInteraktif.tsx`, `Label.tsx`, `Sheet.tsx`, dan CSS module-nya
+  - `src/components/Daftar/Isi*.tsx` (lima Section, `Chips`, dan pemilihnya)
+  - `e2e/benda.spec.ts`, `e2e/fixture-benda.ts`
+- **Diubah:**
+  - `src/components/Kamar/Kamar.tsx`
+  - `src/components/Daftar/Daftar.tsx`, `Ikon.tsx` (tambah ikon `close` dari prototipe)
+  - `e2e/kamar.spec.ts` (reduced motion), baseline `kamar-desktop` dan `kamar-hp`
+  - `docs/issues/06-benda-sheet.md`
+- Kelima komponen Benda dibungkus dari `Kamar.tsx`, jadi isinya tidak disentuh.
+
+### Skill dan code-review
+- `andrej-karpathy-skills:karpathy-guidelines`, sepanjang sesi.
+- `mattpocock-skills:tdd`, untuk logika murni di `src/kamar`.
+- `mattpocock-skills:diagnosing-bugs`, hanya kalau buntu (raycast/e2e flaky).
+- `mattpocock-skills:code-review` sebelum handoff, titik awal `c0488b1`
+  (merge PR #2, pangkal branch ini), axis Spec = issue 06.
