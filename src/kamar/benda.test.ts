@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { BENDA, DATA_BENDA, bidikBenda, sectionDariBenda, type Bidikan } from "./benda";
 import { OFFSET_KAMERA, frustumIso, type V3 } from "./kamera";
 
-// Pasangan dari glosarium (CONTEXT.md) dan prototipe (OBJ).
 it.each([
   ["jendela", "tentang"],
   ["petaEkspedisi", "pengalaman"],
