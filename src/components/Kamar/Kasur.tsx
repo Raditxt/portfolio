@@ -1,4 +1,3 @@
-// Dekorasi kasur dengan sandaran kepala bertepi emas, bantal, dan selimut terlipat di kaki kasur.
 import { PAL, WARNA_DEKORASI } from "@/kamar/palet";
 import { Kotak } from "./bentuk";
 

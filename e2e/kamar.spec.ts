@@ -1,11 +1,10 @@
 import { devices, expect, type Page, test } from "@playwright/test";
 
-// Adegan 3D diverifikasi lewat screenshot (CLAUDE.md). Sinyal siap: atribut
-// data-kamar-siap, dipasang Kamar setelah dua frame tergambar.
+// Sinyal siap: atribut data-kamar-siap.
 const SIAP = "[data-kamar-siap]";
 const TOLERANSI = { maxDiffPixelRatio: 0.01 };
 
-/** Screenshot setelah pandangan berhenti bergerak (damping selesai): dua tangkapan berturut-turut identik. */
+/** Tunggu damping selesai: dua tangkapan berturut-turut identik. */
 async function screenshotDiam(page: Page): Promise<Buffer> {
   let sebelum = await page.screenshot();
   for (let i = 0; i < 60; i++) {

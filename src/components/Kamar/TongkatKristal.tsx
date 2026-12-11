@@ -1,8 +1,7 @@
-// Dekorasi tongkat kristal bersandar di pojok kiri. Pose diam: kristal tidak berputar.
 import { PAL, WARNA_DEKORASI } from "@/kamar/palet";
 import { LampuTitik, Silinder } from "./bentuk";
 
-/** [x, y, z, radius, skala y] dari prototipe. */
+/** [x, y, z, radius, skala y] */
 const KRISTAL = [
   [0, 3.8, 0, 0.16, 1.9],
   [0.12, 3.66, 0.05, 0.1, 1.5],
@@ -21,7 +20,7 @@ export function TongkatKristal() {
           <meshBasicMaterial color={WARNA_DEKORASI.kristal} />
         </mesh>
       ))}
-      {/* Di-tune (ADR 0004, addendum 05b): prototipe d 3. */}
+      {/* Di-tune (ADR 0004): prototipe d 3. */}
       <LampuTitik warna={PAL.violet} intensitas={0.7} jarak={4.5} position={[0, 3.8, 0]} />
     </group>
   );

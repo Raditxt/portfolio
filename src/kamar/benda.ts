@@ -1,17 +1,13 @@
 import type { Section } from "@/content";
 import type { V3 } from "./kamera";
 
-/** Kelima Benda. Urutannya sama dengan `ORDER` prototipe, dan menjadi urutan Tab Label. */
 export const BENDA = ["jendela", "petaEkspedisi", "laptop", "rakGrimoire", "hp"] as const;
 export type BendaId = (typeof BENDA)[number];
 
 type DataBenda = {
-  /** Nama Benda di UI (bahasa Inggris). */
   nama: string;
   section: Section["id"];
-  /** Titik tambat Label di dunia 3D (`HOT` prototipe). */
   hot: V3;
-  /** Geseran Label di layar (px, +x kanan, +y bawah) supaya tidak bertumpuk atau terpotong. */
   offset: readonly [x: number, y: number];
 };
 
@@ -23,7 +19,6 @@ export const DATA_BENDA: Record<BendaId, DataBenda> = {
   hp: { nama: "Phone", section: "kontak", hot: [-0.1, 2.75, -3.45], offset: [0, 0] },
 };
 
-/** Section yang dibuka oleh satu Benda. */
 export function sectionDariBenda(benda: BendaId): Section["id"] {
   return DATA_BENDA[benda].section;
 }

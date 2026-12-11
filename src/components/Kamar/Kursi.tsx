@@ -1,4 +1,3 @@
-// Dekorasi kursi di depan meja: dudukan, empat kaki, sandaran, bantal crimson.
 import { PAL } from "@/kamar/palet";
 import { Kotak } from "./bentuk";
 

@@ -1,4 +1,3 @@
-// Angkat dan picking Benda (issue 06). Angka dari docs/prototype/kamar-raditya.html.
 import { useFrame, useThree } from "@react-three/fiber";
 import { type ReactNode, type RefCallback, useEffect, useRef } from "react";
 import { type Group, type Object3D, Raycaster, Vector2 } from "three";
@@ -10,7 +9,7 @@ const TINGGI_ANGKAT = 0.12;
 
 type PropsBenda = {
   benda: BendaId;
-  /** Sedang di-hover, atau Sheet-nya terbuka. */
+  /** Di-hover atau Sheet-nya terbuka. */
   aktif: boolean;
   buka: (benda: BendaId) => void;
   setHover: (benda: BendaId | null) => void;
@@ -18,7 +17,6 @@ type PropsBenda = {
   children: ReactNode;
 };
 
-/** Membungkus satu Benda: mengangkatnya saat aktif dan memasang Label-nya. */
 export function BendaInteraktif({ benda, aktif, buka, setHover, refLabel, children }: PropsBenda) {
   const grup = useRef<Group>(null);
 
@@ -26,7 +24,7 @@ export function BendaInteraktif({ benda, aktif, buka, setHover, refLabel, childr
     const posisi = grup.current!.position;
     const tujuan = aktif ? TINGGI_ANGKAT : 0;
     const gerakKurang = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Lerp prototipe 0,15 per frame, disetarakan ke 60 fps.
+    // Lerp 0,15 per frame pada 60 fps.
     posisi.y += (tujuan - posisi.y) * (gerakKurang ? 1 : 1 - 0.85 ** (dt * 60));
   });
 
@@ -45,12 +43,11 @@ function bendaDari(objek: Object3D | null): BendaId | null {
 
 type PropsPicking = {
   setHover: (benda: BendaId | null) => void;
-  /** Klik di canvas: Benda yang kena, atau null untuk area kosong. */
   klik: (benda: BendaId | null) => void;
   children: ReactNode;
 };
 
-/** Menerjemahkan pointer di canvas ke Benda. Hanya `children` yang diuji, jadi Dekorasi tidak menghalangi. */
+/** Hanya `children` yang diuji, jadi Dekorasi tidak menghalangi. */
 export function Picking({ setHover, klik, children }: PropsPicking) {
   const grup = useRef<Group>(null);
   const gl = useThree((s) => s.gl);
@@ -80,8 +77,7 @@ export function Picking({ setHover, klik, children }: PropsPicking) {
       klikSah = awal !== null && !adalahSeret(awal, [e.clientX, e.clientY]);
       awal = null;
     };
-    // Dibuka di `click`, bukan `pointerup`: di layar sentuh `click` datang sesudahnya dan
-    // akan mengenai Sheet yang baru muncul di bawah jari.
+    // Bukan `pointerup`: di layar sentuh `click` menyusul dan mengenai Sheet yang baru muncul.
     const klikElemen = (e: MouseEvent) => {
       if (klikSah) klik(pick(e));
       klikSah = false;

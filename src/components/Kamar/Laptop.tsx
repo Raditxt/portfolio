@@ -1,4 +1,3 @@
-// Benda Laptop → Project. Berdiri di atas Meja (permukaan y=2.39).
 import { useMemo } from "react";
 import { PAL, WARNA_DEKORASI } from "@/kamar/palet";
 import { Kotak } from "./bentuk";

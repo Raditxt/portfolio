@@ -1,4 +1,3 @@
-// Dekorasi jubah bertudung ungu di gantungan emas, pojok dinding belakang.
 import { DoubleSide } from "three";
 import { PAL } from "@/kamar/palet";
 import { Silinder } from "./bentuk";

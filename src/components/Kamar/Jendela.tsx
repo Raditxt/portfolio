@@ -1,5 +1,3 @@
-// Benda Jendela → Tentang. Langit statis Fase Sore; lapisan langit, matahari, dan bulan
-// milik issue 08.
 import { useMemo } from "react";
 import { PAL } from "@/kamar/palet";
 import { Kotak } from "./bentuk";

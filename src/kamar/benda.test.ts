@@ -1,7 +1,6 @@
 import { expect, it } from "vitest";
 import { sectionDariBenda } from "./benda";
 
-// Pasangan dari glosarium (CONTEXT.md) dan prototipe (OBJ).
 it.each([
   ["jendela", "tentang"],
   ["petaEkspedisi", "pengalaman"],

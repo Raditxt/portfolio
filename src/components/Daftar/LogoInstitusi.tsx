@@ -13,8 +13,7 @@ export function inisial(nama: string): string {
     .join("");
 }
 
-// Dekoratif: nama institusi selalu tertulis di sebelahnya, jadi alt kosong
-// dan inisial disembunyikan dari pembaca layar.
+// Dekoratif: nama institusi sudah tertulis di sebelahnya.
 export function LogoInstitusi({
   nama,
   logo,

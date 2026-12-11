@@ -1,4 +1,3 @@
-// "static shell" prototipe: lantai, papan lantai, dua dinding batu, plint, balok.
 import { useMemo } from "react";
 import { PAL } from "@/kamar/palet";
 import { Kotak } from "./bentuk";

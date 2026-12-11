@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { KamarMuat } from "@/components/Kamar/KamarMuat";
 
-// Route sementara sampai issue 10 menukar `/` ke Kamar. Tidak ditautkan dari mana pun.
+// Sementara, sampai issue 10 memindahkan Kamar ke `/`.
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };

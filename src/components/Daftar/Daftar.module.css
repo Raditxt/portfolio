@@ -21,7 +21,6 @@
   color: var(--md-primary);
 }
 
-/* Komponen di bawah disalin dari CSS prototipe (baris 44–76). */
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 24px; border-radius: var(--shape-full); border: 0; cursor: pointer; font: 500 14px/20px var(--font); letter-spacing: .1px; text-decoration: none; white-space: nowrap; }
 .btn svg { width: 18px; height: 18px; }
 .tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
@@ -46,8 +45,7 @@
 .list { display: grid; }
 .li { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 10px 0; border-top: 1px solid var(--md-outline-variant); }
 .li:first-child { border-top: 0; }
-/* Logo institusi (issue 11): latar silver menyeragamkan logo di tema gelap
-   tanpa mengubah warnanya. Inisial dipakai kalau logo tidak ada. */
+/* Latar silver menyeragamkan logo di tema gelap tanpa mengubah warnanya. */
 .logo { box-sizing: border-box; width: 40px; height: 40px; padding: 6px; background: var(--silver); color: var(--obsidian); display: grid; place-items: center; flex: none; font: 600 13px/1 var(--mono); letter-spacing: .5px; }
 .logo img { width: 100%; height: 100%; object-fit: contain; }
 .logoBulat { border-radius: 50%; }

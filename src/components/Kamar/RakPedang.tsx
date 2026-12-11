@@ -1,4 +1,3 @@
-// Dekorasi rak pedang (dua pedang) dan perisai crimson berlambang R di dinding kiri.
 import { useMemo } from "react";
 import { PAL, WARNA_DEKORASI } from "@/kamar/palet";
 import { Kotak, Silinder } from "./bentuk";

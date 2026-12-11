@@ -1,6 +1,6 @@
 import type { Kontak } from "./types";
 
-// Tanpa nomor HP dan alamat (issue 03).
+// Tanpa nomor HP dan alamat.
 export const kontak: Kontak = {
   id: "kontak",
   judul: "Contact",
@@ -10,7 +10,7 @@ export const kontak: Kontak = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/raditya-mulya-akbar" },
     { label: "GitHub", href: "https://github.com/Raditxt" },
   ],
-  // Platform tanpa href tidak dirender. Fiverr ditambah setelah gig pertama terbit.
+  // Tanpa href tidak dirender.
   freelance: [
     { nama: "Fastwork" },
     { nama: "Freelancer", href: "https://www.freelancer.co.id/u/raditxt" },

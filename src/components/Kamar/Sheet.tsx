@@ -1,4 +1,4 @@
-// Panel isi satu Section (issue 06). Non-modal: Kamar tetap bisa diputar.
+// Non-modal supaya Kamar tetap bisa diputar.
 import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { IsiSection } from "@/components/Daftar/IsiSection";
 import { Ikon } from "@/components/Daftar/Ikon";
@@ -34,7 +34,7 @@ export function Sheet({ benda, tutup }: { benda: BendaId; tutup: () => void }) {
           <Ikon nama="close" />
         </button>
       </div>
-      {/* key: ganti Section mengembalikan gulungan ke atas. */}
+      {/* key: ganti Section → gulungan kembali ke atas. */}
       <div key={benda} className={s.isi}>
         <h2 id={idJudul} className="headline-small">
           {section.judul}

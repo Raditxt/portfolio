@@ -1,7 +1,6 @@
 import { devices } from "@playwright/test";
 
-// Titik layar tetap di atas tiap Benda saat kamera di HOME (issue 06 s1). Titiknya tidak
-// tertutup Label. Harus diperbarui begitu kamera HOME berubah atau fokus kamera masuk (s2).
+// Titik layar tiap Benda saat kamera di HOME. Perbarui kalau HOME atau fokus kamera berubah.
 export const BENDA = [
   { nama: "Window", section: "About", desktop: [740, 110], hp: [250, 305] },
   { nama: "Expedition map", section: "Experience", desktop: [285, 270], hp: [47, 379] },

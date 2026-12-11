@@ -1,4 +1,3 @@
-// Benda Peta ekspedisi → Pengalaman. Papan di dinding kiri dengan dua catatan dan pin.
 import { useMemo } from "react";
 import { PAL } from "@/kamar/palet";
 import { Kotak } from "./bentuk";

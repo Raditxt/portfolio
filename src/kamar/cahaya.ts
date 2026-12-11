@@ -1,5 +1,4 @@
-// Konversi cahaya prototipe (three r128, cahaya legacy) ke three 0.187 (cahaya fisik).
-// Alasan dan batasnya: docs/adr/0004-pipeline-warna-cahaya-r128.md.
+// Cahaya legacy three r128 → cahaya fisik 0.187. Lihat ADR 0004.
 
 /** r128 legacy mengalikan irradiance dengan π; cahaya fisik tidak. */
 export function intensitasR128(i: number): number {

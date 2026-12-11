@@ -1,7 +1,5 @@
 "use client";
 
-// Kamar statis (issue 05a/05b): shell, lima Benda, Dekorasi, kamera isometrik, cahaya Fase Sore.
-// Angka dari docs/prototype/kamar-raditya.html; pipeline warna dan cahaya: ADR 0004.
 // Deep import: barrel drei tidak ter-tree-shake dan menyeret stats.js ke bundle production.
 import { OrbitControls } from "@react-three/drei/core/OrbitControls";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
@@ -33,16 +31,12 @@ import { Shell } from "./Shell";
 import { TongkatKristal } from "./TongkatKristal";
 import { TongPeti } from "./TongPeti";
 
-/**
- * Pengukur FPS (issue 05b), hanya di preview Vercel. Di build lain kondisinya
- * konstan false, jadi import Stats terbuang dan tidak masuk bundle production.
- */
+// Hanya di preview Vercel; di build lain konstan false sehingga Stats tidak masuk bundle.
 const StatsPreview =
   process.env.NEXT_PUBLIC_VERCEL_ENV === "preview"
     ? dynamic(() => import("@react-three/drei/core/Stats").then((m) => m.Stats), { ssr: false })
     : null;
 
-/** `PHASE_ENV.sore` setelah override baris 891 prototipe. */
 const SORE = {
   sun: "#FFC58A",
   sunI: 1.0,
@@ -72,7 +66,7 @@ function KameraIso() {
   return null;
 }
 
-/** Menandai Canvas siap setelah dua frame tergambar (sinyal untuk e2e, bukan timeout). */
+/** Sinyal siap untuk e2e: dua frame sudah tergambar. */
 function TandaSiap({ siap }: { siap: () => void }) {
   const frame = useRef(0);
   useFrame(() => {

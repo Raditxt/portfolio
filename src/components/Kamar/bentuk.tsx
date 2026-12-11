@@ -1,5 +1,3 @@
-// Padanan box() dan cyl() di prototipe: flatShading, roughness 0.85, metalness 0,
-// cast dan receive shadow.
 import type { ReactNode } from "react";
 import { DECAY_R128, intensitasR128, jarakR128 } from "@/kamar/cahaya";
 import type { V3 } from "@/kamar/kamera";
@@ -39,7 +37,7 @@ export function Silinder({
   );
 }
 
-/** Padanan light() prototipe: point light tanpa shadow, angka r128 dikonversi (ADR 0004). */
+/** Angka r128 dikonversi (ADR 0004). */
 export function LampuTitik({ warna, intensitas, jarak, position }: { warna: string; intensitas: number; jarak: number; position: V3 }) {
   return (
     <pointLight

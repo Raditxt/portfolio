@@ -1,10 +1,9 @@
-// Dekorasi pot herba di pojok kanan belakang: daun olive dan 12 bunga kecil.
 import { useMemo } from "react";
 import type { V3 } from "@/kamar/kamera";
 import { PAL, rng } from "@/kamar/palet";
 import { Silinder } from "./bentuk";
 
-/** [dx, y, dz, radius] dari prototipe. */
+/** [dx, y, dz, radius] */
 const DAUN = [
   [0, 1.4, 0, 0.55],
   [-0.3, 1.9, 0.2, 0.42],
@@ -14,7 +13,7 @@ const DAUN = [
 
 const WARNA_BUNGA = [PAL.silver, PAL.gold, PAL.violet];
 
-/** Urutan panggilan rng(4) disalin persis dari prototipe supaya letak bunga sama. */
+// Urutan panggilan rng(4) menentukan letak bunga; jangan diubah.
 function susunBunga(): V3[] {
   const rr = rng(4);
   const hasil: V3[] = [];

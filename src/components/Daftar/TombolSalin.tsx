@@ -4,8 +4,6 @@ import { useRef, useState } from "react";
 import { Ikon } from "./Ikon";
 import s from "./Daftar.module.css";
 
-// Perilaku dari prototipe: ikon jadi centang 1,4 detik; kalau clipboard ditolak,
-// teksnya diseleksi supaya pengunjung bisa menyalin manual.
 export function TombolSalin({ teks, label }: { teks: string; label: string }) {
   const [tersalin, setTersalin] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);

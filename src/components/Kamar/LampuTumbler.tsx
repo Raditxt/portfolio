@@ -1,6 +1,4 @@
-// Dekorasi lampu tumbler (string lights): 15 bohlam di dinding belakang, 12 di dinding kiri.
-// Pose diam Sore: prototipe mencampur warna mati→nyala sebesar min(1, fairy/1.4)·(0.85 + 0.15·sin),
-// dengan fairy Sore 0.7 dan sin = 0, jadi 0.425 untuk semua bohlam.
+// Campuran mati→nyala: min(1, fairy/1.4)·(0.85 + 0.15·sin), fairy Sore 0.7, sin 0 → 0.425.
 import { useMemo } from "react";
 import { Color } from "three";
 import type { V3 } from "@/kamar/kamera";
@@ -10,7 +8,7 @@ import { LampuTitik } from "./bentuk";
 const FAIRY_SORE = 0.7;
 const CAMPUR_SORE = Math.min(1, FAIRY_SORE / 1.4) * 0.85;
 
-/** Tiga fairyLights prototipe, intensitas fairy·0.55. Jarak di-tune 7 → 10 (ADR 0004, addendum 05b). */
+/** Intensitas fairy·0.55; jarak di-tune 7 → 10 (ADR 0004). */
 const CAHAYA: V3[] = [
   [-2.4, 4.5, -4.3],
   [2.4, 4.5, -4.3],

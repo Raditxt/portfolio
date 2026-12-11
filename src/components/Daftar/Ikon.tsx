@@ -1,4 +1,3 @@
-// Path disalin dari prototipe (objek IC).
 const PATH = {
   copy: (
     <>

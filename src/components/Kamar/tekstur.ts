@@ -1,5 +1,3 @@
-// Tekstur kanvas disalin dari docs/prototype/kamar-raditya.html (stoneTex, windowTex,
-// codeTex, phoneTex, tekstur peta, panji, perisai, lingkaran sihir). Semua isian datar, tanpa gradasi.
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from "three";
 import { PAL, rng } from "@/kamar/palet";
 
@@ -56,7 +54,6 @@ const BUKIT: [number, number][] = [
   [512, 0.6],
 ];
 
-/** Langit jendela Fase Sore (`windowTex`). Langit dua lapis milik issue 08. */
 export function teksturJendelaSore(): CanvasTexture {
   return canvasTex(512, 420, (g, w, h) => {
     const pita: [string, number, number][] = [
@@ -157,7 +154,7 @@ export function teksturKode(): CanvasTexture {
   });
 }
 
-/** Layar HP tanpa jam (prototipe menggambar jam WITA; dibuang supaya screenshot deterministik). */
+/** Tanpa jam supaya screenshot deterministik. */
 export function teksturLayarHP(): CanvasTexture {
   return canvasTex(160, 300, (g, w, h) => {
     g.fillStyle = PAL.violetD;
@@ -247,7 +244,7 @@ export function teksturPeta(): CanvasTexture {
   });
 }
 
-/** Path lambang R (`LOGO_R` prototipe), kotak 240×240. */
+/** Kotak 240×240. */
 const LOGO_R = "M84.9 71.8 C83.9 69.2 77.5 60.8 78.6 56.6 C79.8 52.5 88.1 46.1 91.8 47.0 C95.5 47.9 101.9 52.0 100.8 62.1 C99.8 72.2 91.8 90.8 85.3 107.6 C78.9 124.3 68.9 147.7 62.2 162.6 C55.5 177.5 44.9 198.4 45.0 197.0 C45.1 195.6 55.7 170.4 62.7 154.3 C69.6 138.3 78.2 116.0 86.8 100.7 C95.5 85.3 104.2 70.9 114.6 62.1 C125.0 53.4 139.4 48.4 149.3 48.4 C159.1 48.4 171.3 54.6 173.8 62.1 C176.2 69.7 171.2 85.3 164.1 93.8 C156.9 102.3 142.4 108.9 130.9 113.1 C119.5 117.2 101.6 118.1 95.3 118.6 C89.0 119.0 89.7 112.6 93.2 115.8 C96.6 119.0 107.9 128.9 115.8 137.8 C123.7 146.8 132.9 161.2 140.5 169.5 C148.1 177.7 155.1 183.7 161.4 187.4 C167.7 191.0 172.7 192.0 178.3 191.5 C183.9 191.0 192.2 185.8 195.0 184.6";
 
 function crestR(g: CanvasRenderingContext2D, cx: number, cy: number, size: number, color: string, lw = 14) {
@@ -293,7 +290,7 @@ export function teksturPerisai(): CanvasTexture {
   });
 }
 
-/** Urutan panggilan rng(7) disalin persis dari prototipe supaya rune sama. */
+// Urutan panggilan rng(7) menentukan rune; jangan diubah.
 export function teksturLingkaranSihir(): CanvasTexture {
   return canvasTex(1024, 1024, (g, w) => {
     g.translate(w / 2, w / 2);

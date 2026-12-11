@@ -1,4 +1,3 @@
-// `PAL` dari docs/prototype/kamar-raditya.html. Warna datar, tanpa gradasi.
 export const PAL = {
   obsidian: "#15131A",
   stone: "#3B3733",
@@ -19,7 +18,7 @@ export const PAL = {
   iron: "#2A2A2E",
 } as const;
 
-/** PRNG `rng(seed)` prototipe (mulberry32), supaya susunan buku dan tekstur sama persis. */
+/** mulberry32, sama dengan `rng(seed)` prototipe. */
 export function rng(seed: number): () => number {
   return function () {
     seed |= 0;
@@ -30,10 +29,7 @@ export function rng(seed: number): () => number {
   };
 }
 
-/**
- * Hex mentah dari prototipe yang tidak ada di `PAL` (ADR 0004, addendum 05b).
- * Komponen Kamar tidak menulis hex sendiri; warna di luar PAL dinamai di sini.
- */
+// Hex di luar PAL (ADR 0004). Komponen Kamar tidak menulis hex sendiri.
 export const WARNA_DEKORASI = {
   logamLaptop: "#B9BCC4",
   api: "#FFC46A",

@@ -1,4 +1,3 @@
-// Dekorasi dua tong kayu bersabuk besi dan peti bertumpuk di lantai depan kiri.
 import { PAL } from "@/kamar/palet";
 import { Kotak, Silinder } from "./bentuk";
 

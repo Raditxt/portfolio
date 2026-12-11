@@ -1,5 +1,3 @@
-// Benda Rak grimoire → Skill. Rak di dinding kiri plus grimoire terbuka yang melayang
-// (pose diam; gerak melayang milik issue animasi).
 import { useMemo } from "react";
 import { DECAY_R128, intensitasR128, jarakR128 } from "@/kamar/cahaya";
 import type { V3 } from "@/kamar/kamera";
@@ -10,7 +8,7 @@ const WARNA_BUKU = [PAL.olive, PAL.crimson, PAL.violet, PAL.gold, PAL.silver, PA
 
 type Buku = { ukuran: V3; warna: string; position: V3; miring: boolean };
 
-/** Urutan panggilan rng(11) disalin persis dari prototipe supaya susunan buku sama. */
+// Urutan panggilan rng(11) menentukan susunan buku; jangan diubah.
 function susunBuku(): Buku[] {
   const r = rng(11);
   const hasil: Buku[] = [];

@@ -5,7 +5,6 @@ import { IsiProject } from "./IsiProject";
 import { IsiSkill } from "./IsiSkill";
 import { IsiTentang } from "./IsiTentang";
 
-/** Isi satu Section tanpa judulnya; dipakai Daftar dan Sheet. */
 export function IsiSection({ section }: { section: Section }) {
   switch (section.id) {
     case "tentang":

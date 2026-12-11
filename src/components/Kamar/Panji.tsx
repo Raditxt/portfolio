@@ -1,4 +1,3 @@
-// Dekorasi panji olive berlambang R di dinding belakang, digantung di batang kayu. Pose diam.
 import { useMemo } from "react";
 import { DoubleSide } from "three";
 import { PAL } from "@/kamar/palet";

@@ -1,5 +1,3 @@
-// Dekorasi lingkaran sihir emas di lantai (tempat Pemanggilan). Pose diam: tidak berputar,
-// opacity akhir intro prototipe (0.9).
 import { useMemo } from "react";
 import { PAL } from "@/kamar/palet";
 import { LampuTitik } from "./bentuk";
@@ -15,7 +13,7 @@ export function LingkaranSihir() {
         <planeGeometry args={[3.4, 3.4]} />
         <meshBasicMaterial map={garis} transparent depthWrite={false} opacity={0.9} />
       </mesh>
-      {/* Di-tune (ADR 0004, addendum 05b): prototipe 1.0 / d 6. */}
+      {/* Di-tune (ADR 0004): prototipe 1.0 / d 6. */}
       <LampuTitik warna={PAL.gold} intensitas={0.8} jarak={10} position={[PUSAT_LINGKARAN[0], 0.8, PUSAT_LINGKARAN[2]]} />
     </group>
   );
