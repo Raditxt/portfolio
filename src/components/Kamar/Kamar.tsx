@@ -32,6 +32,7 @@ import { Sheet } from "./Sheet";
 import { Shell } from "./Shell";
 import { TongkatKristal } from "./TongkatKristal";
 import { TongPeti } from "./TongPeti";
+import { useGerakKurang } from "./useGerakKurang";
 
 // Hanya di preview Vercel; di build lain konstan false sehingga Stats tidak masuk bundle.
 const StatsPreview =
@@ -84,6 +85,7 @@ export default function Kamar() {
   const [terbuka, setTerbuka] = useState<BendaId | null>(null);
   const [tinggiSheet, setTinggiSheet] = useState(0);
   const label = useRef(new Map<BendaId, HTMLButtonElement | null>());
+  const gerakKurang = useGerakKurang();
 
   // Dinaikkan tiap buka/tutup, juga saat memilih lagi Benda yang sama (state `terbuka` tidak berubah).
   const [permintaanFokus, setPermintaanFokus] = useState(0);
@@ -125,7 +127,8 @@ export default function Kamar() {
         <OrbitControls
           makeDefault
           target={HOME}
-          enableDamping
+          // Reduced motion: kamera berhenti begitu jari/mouse dilepas, tanpa meluncur.
+          enableDamping={!gerakKurang}
           dampingFactor={0.08}
           enablePan={false}
           minAzimuthAngle={0.08}

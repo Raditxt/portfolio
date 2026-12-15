@@ -4,6 +4,7 @@ import { type OrthographicCamera, Vector3 } from "three";
 import type { OrbitControls } from "three-stdlib";
 import { type BendaId, bidikBenda } from "@/kamar/benda";
 import { BIDIKAN_HOME, type Bidikan, dekati, faktorLerp, offsetNol } from "@/kamar/kamera";
+import { useGerakKurang } from "./useGerakKurang";
 
 function terapkanOffset(camera: OrthographicCamera, lebar: number, tinggi: number, offset: Bidikan["offset"]) {
   if (offsetNol(offset)) camera.clearViewOffset();
@@ -25,6 +26,7 @@ export function FokusKamera({ benda, tinggiSheet, permintaan }: Props) {
   const jalan = useRef(false);
   const diganggu = useRef(false);
   const geser = useMemo(() => new Vector3(), []);
+  const gerakKurang = useGerakKurang();
 
   const tujuan = useMemo(
     () => (benda ? bidikBenda(benda, { lebar: width, tinggi: height, tinggiSheet }) : BIDIKAN_HOME),
@@ -61,7 +63,6 @@ export function FokusKamera({ benda, tinggiSheet, permintaan }: Props) {
   useFrame((state, dt) => {
     if (!jalan.current || !controls) return;
     const camera = state.camera as OrthographicCamera;
-    const gerakKurang = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dari: Bidikan = { target: controls.target.toArray(), zoom: camera.zoom, offset: offset.current };
     const { bidikan, sampai } = dekati(dari, tujuan, faktorLerp(dt, gerakKurang));
     // Kamera ikut digeser sejauh target, supaya sudut pandang yang dipilih pengunjung tidak berubah.

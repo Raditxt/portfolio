@@ -1,0 +1,37 @@
+import { expect, test } from "@playwright/test";
+
+const CATATAN = "This browser can't display the 3D room, so everything is shown as a list.";
+const SECTION = ["About", "Experience", "Projects", "Skills", "Contact"];
+
+test.describe("tanpa WebGL", () => {
+  // Browser tanpa WebGL: getContext memberi null untuk semua konteks webgl.
+  test.beforeEach(({ page }) =>
+    page.addInitScript(() => {
+      const asli = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, id: string, ...sisa: unknown[]) {
+        return id.startsWith("webgl") || id === "experimental-webgl" ? null : asli.call(this, id as "2d", ...(sisa as []));
+      } as typeof asli;
+    }),
+  );
+
+  test("/kamar menampilkan Daftar dengan catatan fallback, tanpa canvas", async ({ page }) => {
+    await page.goto("/kamar");
+    await expect(page.locator("#daftar section h2")).toHaveText(SECTION);
+    await expect(page.getByText(CATATAN)).toBeVisible();
+    await expect(page.locator("canvas")).toHaveCount(0);
+  });
+
+  test("/list tetap 200 tanpa catatan fallback", async ({ page }) => {
+    const res = await page.goto("/list");
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("#daftar section h2")).toHaveText(SECTION);
+    await expect(page.getByText(CATATAN)).toHaveCount(0);
+  });
+});
+
+test("/kamar dengan WebGL menampilkan Kamar, tanpa catatan fallback", async ({ page }) => {
+  await page.goto("/kamar");
+  await page.locator("[data-kamar-siap]").waitFor();
+  await expect(page.getByText(CATATAN)).toHaveCount(0);
+  await expect(page.locator("#daftar")).toHaveCount(0);
+});
