@@ -16,5 +16,7 @@ export const VIEWPORT = {
   hp: { viewport: p7.viewport, deviceScaleFactor: p7.deviceScaleFactor, isMobile: p7.isMobile, hasTouch: p7.hasTouch, userAgent: p7.userAgent },
 };
 
-/** Lantai kosong: tidak ada Benda, Label, atau Sheet di sini. */
-export const KOSONG = { desktop: [330, 600], hp: [206, 150] } as const;
+/** Tidak ada Benda, Label, atau Sheet di sini, di HOME maupun saat kamera fokus ke Jendela. */
+export const KOSONG = { desktop: [330, 600], hp: [20, 20] } as const;
+
+export const RAK_GRIMOIRE_SAAT_FOKUS_JENDELA = { desktop: [60, 450], hp: [40, 220] } as const;

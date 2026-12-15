@@ -190,3 +190,37 @@ Kenaikan termasuk konten Section dan komponen Daftar yang kini ikut di chunk Kam
 1. Review diff dan kedua baseline, terutama letak Label Projects dan Contact di HP.
 2. Coba di desktop dan tablet: putar, cubit zoom, ketuk Benda dan Label.
 3. Commit dan PR, lalu mulai s2.
+
+## Handoff F3 s2b (2026-12-14)
+
+**Status:** fokus/zoom kamera terpasang. `npm test` (85), `npm run e2e` (81 di cloud; fokus 33 + benda/kamar 41 di Windows Raditya dengan `--workers=1`), lint, dan typecheck lulus. Cek manual di Xiaomi Pad 7: aman (Raditya, 15 Des).
+
+**Ringkasan:**
+- `src/kamar/kamera.ts`: `faktorLerp(dt, gerakKurang)` (0,08 per frame prototipe, setara 60 fps) dan `dekati(dari, ke, k)` dengan ambang berhenti prototipe. `BIDIKAN_HOME` = HOME, zoom 1, tanpa offset. Lewat TDD.
+- `FokusKamera.tsx`: tiap frame mendekatkan target OrbitControls, `camera.zoom`, dan `setViewOffset` ke `bidikBenda` (Sheet terbuka) atau `BIDIKAN_HOME` (tertutup). Reduced motion: langsung sampai. Memutar atau zoom sendiri menghentikan gerak (sama dengan prototipe).
+- `Sheet` melaporkan tingginya (`ukur`, ResizeObserver) untuk offset bottom sheet di HP.
+
+**Asumsi (beda dari prototipe):** posisi kamera ikut digeser sejauh target. Di prototipe hanya target yang di-lerp, jadi sudut pandang ikut berubah. Dengan digeser, sudut yang dipilih pengunjung tetap, sudut azimuth/polar OrbitControls tidak tersentuh, dan selama pengunjung belum memutar, bukti proyeksi s2a (arah kamera = OFFSET_KAMERA) tetap berlaku. Sudut lain dijaga e2e "diputar ke batas". Disetujui Raditya 15 Des ("ok tripod"). Zoom 1,5 dan 1,9 di dalam batas 0,75–2,6.
+
+**E2E:**
+- `e2e/fokus.spec.ts`: kelima Benda × 5 layar (1280×720, Pixel 7, tablet 1280×854, 854×1280, dan 768×1024). Kotak Label (tertambat di HOT Benda) harus di dalam layar dan berjarak ≥16 px dari Sheet. Ukuran tablet adalah tebakan untuk Xiaomi Pad 7 (DPR 2,5); cek `innerWidth × innerHeight` di perangkat aslinya.
+- Satu tes tanpa reduced motion: Label bergerak lewat ≥3 posisi per frame setelah Sheet dibuka, dan kembali tepat ke posisi awal setelah Escape.
+- `fixture-benda.ts`: `KOSONG.hp` jadi [20, 20] (titik lama kena Kamar saat fokus ke Jendela); titik baru `RAK_GRIMOIRE_SAAT_FOKUS_JENDELA`. Tes ganti isi di HP kini mengetuk Benda, bukan Label Skills.
+- Screenshot baseline lama tidak berubah (kamera HOME sama). Baseline baru `fokus-laptop-desktop` dan `fokus-laptop-hp` dibuat di Windows Raditya.
+
+**Di luar s2b / ditunda:**
+- Kick (lompat saat klik) belum dikerjakan.
+- Fokus ke Benda saat intro (issue 07) belum dipikirkan: `FokusKamera` menganggap kamera dikuasai OrbitControls.
+- Konstanta 420/720 masih terduplikasi di `Sheet.module.css` dan `benda.ts`.
+
+**Langkah Raditya berikutnya:**
+1. Review diff, terutama asumsi geser posisi kamera di atas.
+2. Cek di Xiaomi Pad 7: buka kelima Benda (landscape dan potret), gerak halus tanpa patah di 90 Hz, putar/cubit saat Sheet terbuka, tutup lalu kamera kembali.
+3. Commit dan PR.
+
+### Perbaikan setelah code review (15 Des)
+- **Bug:** pointerdown di canvas (event `start` OrbitControls) menghentikan gerak; memilih lagi Benda yang sama tidak mengubah state, jadi kamera macet di tengah jalan. Kini `Kamar` menaikkan `permintaanFokus` tiap buka/tutup, dan itu yang menyalakan gerak. Ada e2e regresi (merah lalu hijau).
+- **Bug:** perubahan lebar layar atau tinggi Sheet menyalakan gerak lagi dan merebut zoom/putaran pengunjung. Kini hanya diikuti kalau pengunjung belum memutar/zoom sejak pilihan terakhir.
+- `ZOOM` (min/maks OrbitControls) pindah ke `kamera.ts` dan dites: zoom bidikan ada di dalam batas. Tipe `Bidikan` pindah ke `kamera.ts`. Ambang 0,5 px jadi `offsetNol`.
+- e2e: Sheet diukur setelah kamera diam, jarak aman 16 px, layar 768×1024, Kamar diputar ke batas kiri/kanan (desktop, HP), dua screenshot fokus.
+- Belum: bukti untuk seluruh badan Benda (proyeksi bbox mesh) butuh hook uji; seam-nya perlu disepakati dulu. Sekarang yang diukur titik HOT, ditambah jarak aman.

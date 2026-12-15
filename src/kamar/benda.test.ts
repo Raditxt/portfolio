@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { BENDA, DATA_BENDA, bidikBenda, sectionDariBenda, type Bidikan } from "./benda";
-import { OFFSET_KAMERA, frustumIso, type V3 } from "./kamera";
+import { BENDA, DATA_BENDA, bidikBenda, sectionDariBenda } from "./benda";
+import { type Bidikan, OFFSET_KAMERA, frustumIso, type V3 } from "./kamera";
 
 it.each([
   ["jendela", "tentang"],

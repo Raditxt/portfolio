@@ -8,9 +8,10 @@ import { type ComponentType, useCallback, useLayoutEffect, useRef, useState } fr
 import { ACESFilmicToneMapping, type OrthographicCamera } from "three";
 import { BENDA, type BendaId } from "@/kamar/benda";
 import { intensitasR128 } from "@/kamar/cahaya";
-import { frustumIso, HOME, OFFSET_KAMERA } from "@/kamar/kamera";
+import { frustumIso, HOME, OFFSET_KAMERA, ZOOM } from "@/kamar/kamera";
 import { PAL } from "@/kamar/palet";
 import { BendaInteraktif, Picking } from "./BendaInteraktif";
+import { FokusKamera } from "./FokusKamera";
 import { HP } from "./HP";
 import { Jendela } from "./Jendela";
 import { Jubah } from "./Jubah";
@@ -80,14 +81,22 @@ export default function Kamar() {
   const [siap, setSiap] = useState(false);
   const [hover, setHover] = useState<BendaId | null>(null);
   const [terbuka, setTerbuka] = useState<BendaId | null>(null);
+  const [tinggiSheet, setTinggiSheet] = useState(0);
   const label = useRef(new Map<BendaId, HTMLButtonElement | null>());
+
+  // Dinaikkan tiap buka/tutup, juga saat memilih lagi Benda yang sama (state `terbuka` tidak berubah).
+  const [permintaanFokus, setPermintaanFokus] = useState(0);
+  const pilih = useCallback((benda: BendaId | null) => {
+    setTerbuka(benda);
+    setPermintaanFokus((n) => n + 1);
+  }, []);
 
   const tutup = useCallback(() => {
     if (terbuka === null) return;
-    setTerbuka(null);
+    pilih(null);
     label.current.get(terbuka)?.focus({ preventScroll: true });
-  }, [terbuka]);
-  const klikCanvas = useCallback((benda: BendaId | null) => (benda ? setTerbuka(benda) : tutup()), [tutup]);
+  }, [terbuka, pilih]);
+  const klikCanvas = useCallback((benda: BendaId | null) => (benda ? pilih(benda) : tutup()), [pilih, tutup]);
 
   return (
     <div
@@ -121,10 +130,11 @@ export default function Kamar() {
           maxAzimuthAngle={Math.PI / 2 - 0.08}
           minPolarAngle={0.55}
           maxPolarAngle={1.25}
-          minZoom={0.75}
-          maxZoom={2.6}
+          minZoom={ZOOM.min}
+          maxZoom={ZOOM.maks}
           rotateSpeed={0.6}
         />
+        <FokusKamera benda={terbuka} tinggiSheet={tinggiSheet} permintaan={permintaanFokus} />
         <hemisphereLight args={[SORE.langit, SORE.tanah, intensitasR128(SORE.hemi)]} />
         <directionalLight
           color={SORE.sun}
@@ -150,7 +160,7 @@ export default function Kamar() {
                 key={benda}
                 benda={benda}
                 aktif={benda === hover || benda === terbuka}
-                buka={setTerbuka}
+                buka={pilih}
                 setHover={setHover}
                 refLabel={(el) => {
                   label.current.set(benda, el);
@@ -175,7 +185,7 @@ export default function Kamar() {
         <Kasur />
         <TandaSiap siap={() => setSiap(true)} />
       </Canvas>
-      {terbuka && <Sheet benda={terbuka} tutup={tutup} />}
+      {terbuka && <Sheet benda={terbuka} tutup={tutup} ukur={setTinggiSheet} />}
       {StatsPreview && <StatsPreview />}
     </div>
   );

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { BENDA, KOSONG, VIEWPORT } from "./fixture-benda";
+import { BENDA, KOSONG, RAK_GRIMOIRE_SAAT_FOKUS_JENDELA, VIEWPORT } from "./fixture-benda";
 
 const label = (page: Page, section: string) => page.getByRole("button", { name: `Open ${section}`, exact: true });
 const sheet = (page: Page) => page.getByRole("dialog");
@@ -65,9 +65,7 @@ for (const perangkat of ["desktop", "hp"] as const) {
       await bukaKamar(page);
       await tekan(page, BENDA[0][perangkat]);
       await pastikanSheet(page, "Window", "About");
-      // Di HP bottom sheet menutupi Benda lain sampai ada offset kamera (s2); Label Skills masih terlihat.
-      if (perangkat === "hp") await label(page, "Skills").tap();
-      else await tekan(page, BENDA[3].desktop);
+      await tekan(page, RAK_GRIMOIRE_SAAT_FOKUS_JENDELA[perangkat]);
       await pastikanSheet(page, "Grimoire shelf", "Skills");
       await expect(sheet(page)).toHaveCount(1);
     });

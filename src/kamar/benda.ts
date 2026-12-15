@@ -1,5 +1,5 @@
 import type { Section } from "@/content";
-import type { V3 } from "./kamera";
+import type { Bidikan, V3 } from "./kamera";
 
 export const BENDA = ["jendela", "petaEkspedisi", "laptop", "rakGrimoire", "hp"] as const;
 export type BendaId = (typeof BENDA)[number];
@@ -27,8 +27,6 @@ export function sectionDariBenda(benda: BendaId): Section["id"] {
 /** Angka Sheet dari `Sheet.module.css`: lebar samping di desktop, dan batas lebar layar HP (Sheet dari bawah). */
 const LEBAR_SHEET = 420;
 const BATAS_HP = 720;
-
-export type Bidikan = { target: V3; zoom: number; offset: readonly [x: number, y: number] };
 
 export function bidikBenda(benda: BendaId, layar: { lebar: number; tinggiSheet: number }): Bidikan {
   const target = DATA_BENDA[benda].fokus;
