@@ -4,6 +4,7 @@ import { type Group, type Object3D, Raycaster, Vector2 } from "three";
 import type { BendaId } from "@/kamar/benda";
 import { adalahSeret } from "@/kamar/seret";
 import { Label } from "./Label";
+import { useGerakKurang } from "./useGerakKurang";
 
 const TINGGI_ANGKAT = 0.12;
 
@@ -19,11 +20,11 @@ type PropsBenda = {
 
 export function BendaInteraktif({ benda, aktif, buka, setHover, refLabel, children }: PropsBenda) {
   const grup = useRef<Group>(null);
+  const gerakKurang = useGerakKurang();
 
   useFrame((_, dt) => {
     const posisi = grup.current!.position;
     const tujuan = aktif ? TINGGI_ANGKAT : 0;
-    const gerakKurang = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Lerp 0,15 per frame pada 60 fps.
     posisi.y += (tujuan - posisi.y) * (gerakKurang ? 1 : 1 - 0.85 ** (dt * 60));
   });
