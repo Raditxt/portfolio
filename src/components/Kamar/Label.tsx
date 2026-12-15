@@ -1,13 +1,22 @@
 import { Html } from "@react-three/drei/web/Html";
 import { useThree } from "@react-three/fiber";
 import { type RefCallback, type SyntheticEvent, useMemo } from "react";
+import { type Camera, type Object3D, Vector3 } from "three";
 import { sections } from "@/content";
-import { type BendaId, DATA_BENDA, sectionDariBenda } from "@/kamar/benda";
+import { type BendaId, DATA_BENDA, jepitLabel, sectionDariBenda } from "@/kamar/benda";
 import s from "./Label.module.css";
 
 // Supaya klik Label tidak memutar kamera. Hanya pointerdown: menghentikan move/up
 // membuat putaran macet saat seret dilepas di atas Label.
 const hentikan = (e: SyntheticEvent) => e.stopPropagation();
+
+const posisi = new Vector3();
+// Sama dengan bawaan drei Html, ditambah x dijepit ke dalam layar.
+function posisiLabel(el: Object3D, camera: Camera, size: { width: number; height: number }): [number, number] {
+  posisi.setFromMatrixPosition(el.matrixWorld).project(camera);
+  const x = ((posisi.x + 1) / 2) * size.width;
+  return [jepitLabel(x, size.width, size.height), ((1 - posisi.y) / 2) * size.height];
+}
 
 type Props = {
   benda: BendaId;
@@ -24,7 +33,7 @@ export function Label({ benda, aktif, buka, setHover, refTombol }: Props) {
   const canvas = useThree((state) => state.gl.domElement);
   const portal = useMemo(() => ({ current: canvas.parentElement! }), [canvas]);
   return (
-    <Html position={hot} portal={portal}>
+    <Html position={hot} portal={portal} calculatePosition={posisiLabel}>
       <button
         ref={refTombol}
         type="button"

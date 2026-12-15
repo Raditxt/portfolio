@@ -27,8 +27,8 @@ export function FokusKamera({ benda, tinggiSheet, permintaan }: Props) {
   const geser = useMemo(() => new Vector3(), []);
 
   const tujuan = useMemo(
-    () => (benda ? bidikBenda(benda, { lebar: width, tinggiSheet }) : BIDIKAN_HOME),
-    [benda, width, tinggiSheet],
+    () => (benda ? bidikBenda(benda, { lebar: width, tinggi: height, tinggiSheet }) : BIDIKAN_HOME),
+    [benda, width, height, tinggiSheet],
   );
 
   // Pilihan pengunjung selalu menang, termasuk memilih lagi Benda yang sedang dibidik.

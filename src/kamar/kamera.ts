@@ -24,10 +24,30 @@ function setengahLebarKamar(): number {
 
 const SETENGAH_LEBAR = setengahLebarKamar();
 
+// Di layar potret Kamar dibesarkan dan tepi kirinya dibiarkan terpotong (dipilih Raditya 15 Des),
+// supaya Kamar memenuhi layar; tepi kanan dijaga agar Label Projects tetap utuh.
+const RASIO_POTRET = 0.75;
+const ZOOM_POTRET = 1.6;
+const TEPI_KANAN_POTRET = 6;
+
+/** Seberapa besar Kamar dibanding ukuran pas-lebar: 1,6 di layar potret, 1 di layar lain. */
+export function pembesaranPotret(lebar: number, tinggi: number): number {
+  const a = lebar / tinggi;
+  const pasLebar = Math.max(VIEW, (2 * SETENGAH_LEBAR) / a);
+  const f = frustumIso(lebar, tinggi);
+  return pasLebar / (f.top - f.bottom);
+}
+
 // Tinggi minimal VIEW; melebar saat layar sempit supaya kiri-kanan Kamar muat.
 export function frustumIso(lebar: number, tinggi: number): Frustum {
   const a = lebar / tinggi;
-  const h = Math.max(VIEW, (2 * SETENGAH_LEBAR) / a);
+  const pasLebar = (2 * SETENGAH_LEBAR) / a;
+  if (a < RASIO_POTRET) {
+    const h = Math.max(VIEW, pasLebar / ZOOM_POTRET);
+    const w = h * a;
+    return { left: TEPI_KANAN_POTRET - w, right: TEPI_KANAN_POTRET, top: h / 2, bottom: -h / 2 };
+  }
+  const h = Math.max(VIEW, pasLebar);
   return { left: (-h * a) / 2, right: (h * a) / 2, top: h / 2, bottom: -h / 2 };
 }
 
