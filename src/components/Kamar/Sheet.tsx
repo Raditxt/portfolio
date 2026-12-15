@@ -6,7 +6,13 @@ import { sections } from "@/content";
 import { type BendaId, DATA_BENDA, sectionDariBenda } from "@/kamar/benda";
 import s from "./Sheet.module.css";
 
-export function Sheet({ benda, tutup }: { benda: BendaId; tutup: () => void }) {
+type PropsSheet = {
+  benda: BendaId;
+  tutup: () => void;
+  ukur: (tinggi: number) => void;
+};
+
+export function Sheet({ benda, tutup, ukur }: PropsSheet) {
   const dialog = useRef<HTMLDialogElement>(null);
   const tombolTutup = useRef<HTMLButtonElement>(null);
   const idJudul = useId();
@@ -16,6 +22,15 @@ export function Sheet({ benda, tutup }: { benda: BendaId; tutup: () => void }) {
     dialog.current!.show();
     tombolTutup.current!.focus({ preventScroll: true });
   }, [benda]);
+
+  // Tinggi bottom sheet mengikuti isi Section (max-height 64%).
+  useLayoutEffect(() => {
+    const el = dialog.current!;
+    ukur(el.offsetHeight);
+    const pengamat = new ResizeObserver(() => ukur(el.offsetHeight));
+    pengamat.observe(el);
+    return () => pengamat.disconnect();
+  }, [ukur]);
 
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
