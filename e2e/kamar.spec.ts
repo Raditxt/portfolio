@@ -1,4 +1,5 @@
 import { devices, expect, type Page, test } from "@playwright/test";
+import { JAM_SORE } from "./fixture-benda";
 
 // Sinyal siap: atribut data-kamar-siap.
 const SIAP = "[data-kamar-siap]";
@@ -15,6 +16,8 @@ async function screenshotDiam(page: Page): Promise<Buffer> {
   }
   throw new Error("Pandangan kamera tidak berhenti bergerak dalam 6 detik");
 }
+
+test.beforeEach(({ page }) => page.clock.setFixedTime(JAM_SORE));
 
 test("/kamar tidak diindeks mesin pencari", async ({ page }) => {
   await page.goto("/kamar");
@@ -62,3 +65,19 @@ test("kamera berhenti di batas putar: drag lebih jauh tidak mengubah pandangan",
   const lewatBatas = await screenshotDiam(page);
   expect(lewatBatas.equals(diBatas)).toBe(true);
 });
+
+// Latar hanya siang dan malam; warna dari src/kamar/latar.ts; jam di sini WITA (UTC+8).
+for (const [jam, waktu, warna] of [
+  ["07:00", "siang", "rgb(74, 69, 64)"],
+  ["16:00", "siang", "rgb(74, 69, 64)"],
+  ["20:00", "malam", "rgb(46, 42, 39)"],
+  ["02:00", "malam", "rgb(46, 42, 39)"],
+] as const) {
+  test(`jam ${jam} WITA: latar Kamar ${waktu}`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date(`2026-12-15T${jam}:00+08:00`));
+    await page.goto("/kamar");
+    const latar = page.locator("[data-waktu]");
+    await expect(latar).toHaveAttribute("data-waktu", waktu);
+    await expect(latar).toHaveCSS("background-color", warna);
+  });
+}

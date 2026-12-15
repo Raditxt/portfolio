@@ -1,10 +1,13 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { PAL } from "@/kamar/palet";
 import { Kotak } from "./bentuk";
-import { teksturJendelaSore } from "./tekstur";
+import { teksturJendela } from "./tekstur";
+import { useFase } from "./useFase";
 
 export function Jendela() {
-  const langit = useMemo(() => teksturJendelaSore(), []);
+  const fase = useFase();
+  const langit = useMemo(() => teksturJendela(fase), [fase]);
+  useEffect(() => () => langit.dispose(), [langit]);
   const FR = PAL.woodD;
   return (
     <group position={[-2.1, 3.55, -4.98]}>

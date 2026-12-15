@@ -31,9 +31,10 @@ for (const perangkat of ["desktop", "hp"] as const) {
         await pastikanSheet(page, nama, section);
       });
 
-      test(`klik Benda ${nama} membuka Section ${section}`, async ({ page }) => {
+      const titikBenda = titik[perangkat];
+      if (titikBenda) test(`klik Benda ${nama} membuka Section ${section}`, async ({ page }) => {
         await bukaKamar(page);
-        await tekan(page, titik[perangkat]);
+        await tekan(page, titikBenda);
         await pastikanSheet(page, nama, section);
       });
     }

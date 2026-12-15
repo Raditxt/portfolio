@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { BENDA, KOSONG, VIEWPORT } from "./fixture-benda";
+import { BENDA, JAM_SORE, KOSONG, VIEWPORT } from "./fixture-benda";
 
 // Render 3D tanpa GPU lambat; dengan banyak worker, 30 detik bawaan tidak cukup.
 test.describe.configure({ timeout: 60_000 });
@@ -103,6 +103,7 @@ for (const nama of ["desktop", "hp"] as const) {
 for (const nama of ["desktop", "hp"] as const) {
   test.describe(nama, () => {
     test.use(VIEWPORT[nama]);
+    test.beforeEach(({ page }) => page.clock.setFixedTime(JAM_SORE));
 
     test("kamera fokus ke Laptop sama dengan screenshot acuan", async ({ page }) => {
       await bukaKamar(page);

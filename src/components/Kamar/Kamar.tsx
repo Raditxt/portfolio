@@ -16,6 +16,7 @@ import { HP } from "./HP";
 import { Jendela } from "./Jendela";
 import { Jubah } from "./Jubah";
 import { Kasur } from "./Kasur";
+import { Latar } from "./Latar";
 import { Kursi } from "./Kursi";
 import { LampuDinding } from "./LampuDinding";
 import { LampuTumbler } from "./LampuTumbler";
@@ -104,6 +105,7 @@ export default function Kamar() {
       data-kamar-siap={siap ? "" : undefined}
       style={{ position: "fixed", inset: 0, width: "100vw", height: "100dvh", touchAction: "none", background: PAL.obsidian }}
     >
+      <Latar />
       <Canvas
         legacy
         orthographic

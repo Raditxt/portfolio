@@ -18,13 +18,24 @@ describe("frustumIso", () => {
   it.each([
     ["1:1", 1000, 1000],
     ["0.9", 900, 1000],
-    ["0.46", 460, 1000],
-    ["0.38", 380, 1000],
   ])("%s: kiri dan kanan Kamar pas di tepi layar", (_rasio, lebar, tinggi) => {
     const f = frustumIso(lebar, tinggi);
     expect(f.right).toBeCloseTo(SETENGAH_LEBAR_KAMAR, 2);
     expect(f.left).toBeCloseTo(-SETENGAH_LEBAR_KAMAR, 2);
     expect(f.top / f.right).toBeCloseTo(tinggi / lebar, 6);
+  });
+
+  // Potret (HP, tablet potret): Kamar 1,6x lebih besar dari pas-lebar, tepi kiri terpotong.
+  // Tepi kanan tetap di 6, supaya Label Projects di kanan Laptop masih utuh.
+  it.each([
+    ["HP 412×915", 412, 915],
+    ["tablet potret 854×1280", 854, 1280],
+  ])("%s: Kamar 1,6x lebih besar, tepi kanan di 6", (_nama, lebar, tinggi) => {
+    const f = frustumIso(lebar, tinggi);
+    const tinggiPasLebar = (2 * SETENGAH_LEBAR_KAMAR * tinggi) / lebar;
+    expect(f.top - f.bottom).toBeCloseTo(tinggiPasLebar / 1.6, 2);
+    expect(f.right).toBeCloseTo(6, 6);
+    expect((f.right - f.left) / (f.top - f.bottom)).toBeCloseTo(lebar / tinggi, 6);
   });
 });
 
@@ -74,7 +85,7 @@ describe("dekati", () => {
 it.each(BENDA.flatMap((benda) => [1280, 412].map((lebar) => [benda, lebar] as const)))(
   "zoom bidikan %s di lebar %i ada di dalam batas OrbitControls",
   (benda, lebar) => {
-    const { zoom } = bidikBenda(benda, { lebar, tinggiSheet: 500 });
+    const { zoom } = bidikBenda(benda, { lebar, tinggi: 915, tinggiSheet: 500 });
     expect(zoom).toBeGreaterThanOrEqual(ZOOM.min);
     expect(zoom).toBeLessThanOrEqual(ZOOM.maks);
   },
