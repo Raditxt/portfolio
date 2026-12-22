@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("Daftar menampilkan lima Section berurutan", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/list");
   await expect(page.locator("#daftar section h2")).toHaveText([
     "About",
     "Experience",
@@ -13,7 +13,7 @@ test("Daftar menampilkan lima Section berurutan", async ({ page }) => {
 
 test("tombol salin di Kontak menyalin email", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
+  await page.goto("/list");
   await page.getByRole("button", { name: "Copy email" }).click();
   await expect(page.getByRole("button", { name: "email copied" })).toBeVisible();
   const isi = await page.evaluate(() => navigator.clipboard.readText());
@@ -21,7 +21,7 @@ test("tombol salin di Kontak menyalin email", async ({ page, context }) => {
 });
 
 test("Daftar sama dengan screenshot acuan", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/list");
   await expect(page).toHaveScreenshot("daftar.png", { fullPage: true });
 });
 

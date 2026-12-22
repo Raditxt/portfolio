@@ -30,7 +30,7 @@ async function kotakDiam(page: Page, section: string) {
 
 async function bukaKamar(page: Page) {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/kamar");
+  await page.goto("/");
   await page.locator("[data-kamar-siap]").waitFor();
 }
 
@@ -118,7 +118,7 @@ test.describe("gerak kamera", () => {
   test.use(VIEWPORT.desktop);
 
   test("bergerak halus ke Benda saat Sheet dibuka, kembali ke posisi awal saat ditutup", async ({ page }) => {
-    await page.goto("/kamar");
+    await page.goto("/");
     await page.locator("[data-kamar-siap]").waitFor();
     const awal = await kotakDiam(page, "Experience");
 
@@ -149,7 +149,7 @@ test.describe("gerak kamera", () => {
   // Regresi: pointerdown di canvas (event start OrbitControls) menghentikan gerak; memilih lagi Benda yang sama
   // tidak mengubah state React, tetapi kamera tetap harus melanjutkan ke bidikannya.
   test("memilih lagi Benda yang sama saat kamera bergerak: kamera tetap sampai", async ({ page }) => {
-    await page.goto("/kamar");
+    await page.goto("/");
     await page.locator("[data-kamar-siap]").waitFor();
     await label(page, "About").click();
     const tujuan = await kotakDiam(page, "About");

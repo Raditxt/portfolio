@@ -19,14 +19,14 @@ async function screenshotDiam(page: Page): Promise<Buffer> {
 
 test.beforeEach(({ page }) => page.clock.setFixedTime(JAM_SORE));
 
-test("/kamar tidak diindeks mesin pencari", async ({ page }) => {
-  await page.goto("/kamar");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+test("halaman utama boleh diindeks mesin pencari", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
 
 test("Kamar Fase Sore di desktop sama dengan screenshot acuan", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/kamar");
+  await page.goto("/");
   await page.locator(SIAP).waitFor();
   await expect(page).toHaveScreenshot("kamar-desktop.png", TOLERANSI);
 });
@@ -36,7 +36,7 @@ test.describe("HP", () => {
   test.use({ viewport: p7.viewport, deviceScaleFactor: p7.deviceScaleFactor, isMobile: p7.isMobile, hasTouch: p7.hasTouch, userAgent: p7.userAgent });
 
   test("Kamar Fase Sore di HP sama dengan screenshot acuan", async ({ page }) => {
-    await page.goto("/kamar");
+    await page.goto("/");
     await page.locator(SIAP).waitFor();
     await expect(page).toHaveScreenshot("kamar-hp.png", TOLERANSI);
   });
@@ -46,7 +46,7 @@ test("kamera berhenti di batas putar: drag lebih jauh tidak mengubah pandangan",
   await page.setViewportSize({ width: 1280, height: 720 });
   test.setTimeout(60_000); // tiga kali menunggu damping selesai
   await page.emulateMedia({ reducedMotion: "reduce" }); // ping Label mati, supaya screenshot bisa identik
-  await page.goto("/kamar");
+  await page.goto("/");
   await page.locator(SIAP).waitFor();
   const awal = await screenshotDiam(page);
 
@@ -75,7 +75,7 @@ for (const [jam, waktu, warna] of [
 ] as const) {
   test(`jam ${jam} WITA: latar Kamar ${waktu}`, async ({ page }) => {
     await page.clock.setFixedTime(new Date(`2026-12-15T${jam}:00+08:00`));
-    await page.goto("/kamar");
+    await page.goto("/");
     const latar = page.locator("[data-waktu]");
     await expect(latar).toHaveAttribute("data-waktu", waktu);
     await expect(latar).toHaveCSS("background-color", warna);

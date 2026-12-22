@@ -1,5 +1,5 @@
-import { Daftar } from "@/components/Daftar/Daftar";
+import { KamarMuat } from "@/components/Kamar/KamarMuat";
 
 export default function Home() {
-  return <Daftar />;
+  return <KamarMuat />;
 }

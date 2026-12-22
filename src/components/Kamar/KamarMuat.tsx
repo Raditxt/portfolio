@@ -13,9 +13,20 @@ let webgl: boolean | undefined;
 const cekWebGL = () => (webgl ??= adaWebGL(() => document.createElement("canvas")));
 const tanpaLangganan = () => () => {};
 
-/** Kamar kalau browser punya WebGL 2, kalau tidak Daftar dengan catatan fallback. Di server belum dicek: kosong. */
+const langgananHash = (ubah: () => void) => {
+  window.addEventListener("hashchange", ubah);
+  return () => window.removeEventListener("hashchange", ubah);
+};
+const mintaDaftar = () => window.location.hash === "#daftar";
+
+/**
+ * Kamar kalau browser punya WebGL 2, kalau tidak Daftar dengan catatan fallback.
+ * Hash `#daftar` selalu menampilkan Daftar. Di server belum dicek: kosong.
+ */
 export function KamarMuat() {
   const bisa = useSyncExternalStore(tanpaLangganan, cekWebGL, () => null);
+  const daftar = useSyncExternalStore(langgananHash, mintaDaftar, () => false);
   if (bisa === null) return null;
-  return bisa ? <Kamar /> : <Daftar catatan={profil.catatanDaftar} />;
+  if (!bisa) return <Daftar catatan={profil.catatanDaftar} />;
+  return daftar ? <Daftar /> : <Kamar />;
 }

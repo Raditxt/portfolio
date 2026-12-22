@@ -6,7 +6,7 @@ const sheet = (page: Page) => page.getByRole("dialog");
 
 async function bukaKamar(page: Page) {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/kamar");
+  await page.goto("/");
   await page.locator("[data-kamar-siap]").waitFor();
   await expect(page.getByRole("button", { name: /^Open / })).toHaveCount(BENDA.length);
 }
