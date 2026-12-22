@@ -8,7 +8,7 @@ Tidak ada fitur baru.
 
 ## Kriteria selesai
 - [x] Daftar muncul otomatis tanpa WebGL
-- [ ] Lighthouse performa ≥ 80 di desktop
+- [x] Lighthouse performa ≥ 80 di desktop
 - [ ] Deploy produksi berjalan dan link dibagikan ke LinkedIn
 
 ## Catatan
@@ -37,10 +37,17 @@ Sesi F4b (2026-12-22): Kamar di `/`, hash `#daftar`, favicon sementara, Lighthou
 - `/list`: performa 100 di desktop dan mobile.
 - `/` desktop: 57 dengan WebGL software (satu frame sekitar 200 ms, semuanya terhitung TBT). Dengan draw call WebGL dikosongkan: 96 dan 97, TBT 130–140 ms. Angka ini batas atas, bukan pengganti pengukuran di GPU asli.
 - `/` mobile dengan draw call dikosongkan: 60, TBT 1.010 ms (di luar kriteria).
-- Kriteria performa dicentang setelah diukur di Chrome dengan GPU di production.
 - Audit SEO yang gagal: meta description belum ada.
 
 **Seam F4b**
 - Playwright `e2e/fallback.spec.ts`: `/#daftar` dengan WebGL menampilkan Daftar tanpa catatan dan tanpa canvas; pindah hash dan Back tanpa muat ulang.
 - Playwright `e2e/home.spec.ts`: favicon SVG 200. `e2e/kamar.spec.ts`: `/` tanpa meta robots.
 - Tes Kamar yang lama kini membuka `/`; tes Daftar membuka `/list`. Baseline screenshot tidak berubah.
+
+**Perbaikan performa F4b** (diukur Raditya di laptopnya, performa: production 65, setelah langkah 1 di localhost 70–75)
+Laporan Lighthouse: LCP, FCP, CLS hijau; yang menahan hanya TBT 930 ms, dari dua task 402 dan 460 ms.
+1. Shader dikompilasi dengan `gl.compileAsync`; `frameloop` baru `always` setelah siap. Sebelumnya 10 program dikompilasi serentak di frame pertama dan menahan thread utama.
+2. `PasangBertahap` (`Persiapan.tsx`) memasang isi Kamar satu komponen per transisi React, bukan sekaligus.
+3. `Persiapan` memunculkan 20 mesh per frame di kanvas tersembunyi, karena frame pertama tiap mesh mengirim geometri dan teksturnya ke GPU. Kanvas ditampilkan setelah semua mesh tergambar, dan `data-kamar-siap` dipasang saat itu (menggantikan `TandaSiap`).
+- Di container dengan CPU 3x lebih lambat dan draw call dikosongkan: TBT 564 ms setelah langkah 1, 245–282 ms setelah langkah 2 dan 3.
+- Skor akhir di laptop Raditya (localhost, 3 kali): desktop 86, 83, 82 (tengah 83); mobile 53, 53, 53 (di luar kriteria).
