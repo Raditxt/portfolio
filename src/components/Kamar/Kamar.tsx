@@ -2,7 +2,7 @@
 
 // Deep import: barrel drei tidak ter-tree-shake dan menyeret stats.js ke bundle production.
 import { OrbitControls } from "@react-three/drei/core/OrbitControls";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import dynamic from "next/dynamic";
 import { type ComponentType, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { ACESFilmicToneMapping, type OrthographicCamera } from "three";
@@ -25,6 +25,7 @@ import { LingkaranSihir } from "./LingkaranSihir";
 import { Meja } from "./Meja";
 import { Panji } from "./Panji";
 import { PetaEkspedisi } from "./PetaEkspedisi";
+import { PasangBertahap, Persiapan } from "./Persiapan";
 import { PotHerba } from "./PotHerba";
 import { RakGrimoire } from "./RakGrimoire";
 import { RakPedang } from "./RakPedang";
@@ -69,18 +70,11 @@ function KameraIso() {
   return null;
 }
 
-/** Sinyal siap untuk e2e: dua frame sudah tergambar. */
-function TandaSiap({ siap }: { siap: () => void }) {
-  const frame = useRef(0);
-  useFrame(() => {
-    frame.current += 1;
-    if (frame.current === 2) siap();
-  });
-  return null;
-}
-
 export default function Kamar() {
   const [siap, setSiap] = useState(false);
+  const [bisaDigambar, setBisaDigambar] = useState(false);
+  const mulaiGambar = useCallback(() => setBisaDigambar(true), []);
+  const tandaiSiap = useCallback(() => setSiap(true), []);
   const [hover, setHover] = useState<BendaId | null>(null);
   const [terbuka, setTerbuka] = useState<BendaId | null>(null);
   const [tinggiSheet, setTinggiSheet] = useState(0);
@@ -111,6 +105,8 @@ export default function Kamar() {
       <Canvas
         legacy
         orthographic
+        // Frame pertama menunggu shader; kalau tidak, menggambar memaksa kompilasi selesai di thread utama.
+        frameloop={bisaDigambar ? "always" : "never"}
         shadows="percentage"
         dpr={[1, 2]}
         // isolate: z-index Label tidak bersaing dengan Sheet. clip: fokus ke Label di luar layar tidak menggulung canvas.
@@ -156,39 +152,41 @@ export default function Kamar() {
           shadow-bias={-0.0008}
         />
         <directionalLight color="#b9a7ff" intensity={intensitasR128(0.4)} position={[10, 8, 8]} />
-        <Shell />
-        <Picking setHover={setHover} klik={klikCanvas}>
-          {BENDA.map((benda) => {
-            const Benda = KOMPONEN_BENDA[benda];
-            return (
-              <BendaInteraktif
-                key={benda}
-                benda={benda}
-                aktif={benda === hover || benda === terbuka}
-                buka={pilih}
-                setHover={setHover}
-                refLabel={(el) => {
-                  label.current.set(benda, el);
-                }}
-              >
-                <Benda />
-              </BendaInteraktif>
-            );
-          })}
-        </Picking>
-        <Meja />
-        <Kursi />
-        <Panji />
-        <RakPedang />
-        <Jubah />
-        <TongkatKristal />
-        <TongPeti />
-        <PotHerba />
-        <LingkaranSihir />
-        <LampuDinding />
-        <LampuTumbler />
-        <Kasur />
-        <TandaSiap siap={() => setSiap(true)} />
+        <PasangBertahap>
+          <Shell />
+          <Picking setHover={setHover} klik={klikCanvas}>
+            {BENDA.map((benda) => {
+              const Benda = KOMPONEN_BENDA[benda];
+              return (
+                <BendaInteraktif
+                  key={benda}
+                  benda={benda}
+                  aktif={benda === hover || benda === terbuka}
+                  buka={pilih}
+                  setHover={setHover}
+                  refLabel={(el) => {
+                    label.current.set(benda, el);
+                  }}
+                >
+                  <Benda />
+                </BendaInteraktif>
+              );
+            })}
+          </Picking>
+          <Meja />
+          <Kursi />
+          <Panji />
+          <RakPedang />
+          <Jubah />
+          <TongkatKristal />
+          <TongPeti />
+          <PotHerba />
+          <LingkaranSihir />
+          <LampuDinding />
+          <LampuTumbler />
+          <Kasur />
+          <Persiapan mulai={mulaiGambar} selesai={tandaiSiap} />
+        </PasangBertahap>
       </Canvas>
       {terbuka && <Sheet benda={terbuka} tutup={tutup} ukur={setTinggiSheet} />}
       {StatsPreview && <StatsPreview />}
