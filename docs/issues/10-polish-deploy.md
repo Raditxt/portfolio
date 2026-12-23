@@ -51,3 +51,14 @@ Laporan Lighthouse: LCP, FCP, CLS hijau; yang menahan hanya TBT 930 ms, dari dua
 3. `Persiapan` memunculkan 20 mesh per frame di kanvas tersembunyi, karena frame pertama tiap mesh mengirim geometri dan teksturnya ke GPU. Kanvas ditampilkan setelah semua mesh tergambar, dan `data-kamar-siap` dipasang saat itu (menggantikan `TandaSiap`).
 - Di container dengan CPU 3x lebih lambat dan draw call dikosongkan: TBT 564 ms setelah langkah 1, 245–282 ms setelah langkah 2 dan 3.
 - Skor akhir di laptop Raditya (localhost, 3 kali): desktop 86, 83, 82 (tengah 83); mobile 53, 53, 53 (di luar kriteria).
+
+Sesi preview link (2026-12-23): meta description dan gambar Open Graph.
+
+**Keputusan preview link**
+- Semua metadata dipasang di `src/app/layout.tsx`, jadi `/list` mendapat preview yang sama. `<title>` tetap `Raditxt`; `og:title` memakai `profil.nama`.
+- `metadataBase` ditulis langsung `https://raditxt.vercel.app`, tanpa env var. Akibatnya gambar di preview Vercel menunjuk ke production dan baru muncul setelah deploy production.
+- Gambar memakai konvensi file Next.js: `opengraph-image.png` (1200×630) dan `opengraph-image.alt.txt`. `openGraph.images` sengaja kosong karena akan menimpa file itu.
+- Tag Twitter tidak ditulis; Next.js mengisinya dari data Open Graph.
+
+**Seam preview link**
+- Playwright `e2e/home.spec.ts` terhadap `/`: meta description; `og:title`, `og:description`, `og:url`; `og:image` absolut di production, 1200×630, punya alt; file gambar 200 `image/png`. Untuk yang terakhir hanya path dan query yang diminta ke server lokal, supaya yang diuji bukan situs live.
