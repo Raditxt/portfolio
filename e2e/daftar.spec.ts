@@ -41,3 +41,13 @@ test("/list tidak menampilkan catatan fallback", async ({ page }) => {
   await page.goto("/list");
   await expect(page.getByText("can't display the 3D room")).toHaveCount(0);
 });
+
+test("tombol dan tautan di Daftar punya area sentuh minimal 44px", async ({ page }) => {
+  await page.goto("/list");
+  const kontrol = page.locator("#daftar").locator("a, button");
+  await expect(kontrol).not.toHaveCount(0);
+  for (const el of await kontrol.all()) {
+    const { width, height } = (await el.boundingBox())!;
+    expect.soft(Math.min(width, height), await el.innerText()).toBeGreaterThanOrEqual(44);
+  }
+});

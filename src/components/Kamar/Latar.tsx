@@ -57,13 +57,13 @@ function Grid({ warna }: { warna: string }) {
 }
 
 /** Latar di belakang canvas Kamar: siang (burung) atau malam (bintang dan bintang jatuh), dengan grid tipis. */
-export function Latar() {
+export function Latar({ dijeda }: { dijeda: boolean }) {
   const fase = useFase();
   const { waktu, warna, warnaGrid, bintang, bintangJatuh, burung } = latarDariFase(fase);
   const semuaBintang = useMemo(() => posisiBintang(bintang), [bintang]);
 
   return (
-    <div className={s.latar} style={{ backgroundColor: warna }} data-fase={fase} data-waktu={waktu} aria-hidden>
+    <div className={dijeda ? `${s.latar} ${s.dijeda}` : s.latar} style={{ backgroundColor: warna }} data-fase={fase} data-waktu={waktu} aria-hidden>
       <Grid warna={warnaGrid} />
       {semuaBintang.map(({ x, y }, i) => (
         <span

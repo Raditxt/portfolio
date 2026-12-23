@@ -4,6 +4,7 @@ export type Profil = {
   nama: string;
   subjudul: string;
   catatanDaftar: string;
+  catatanGagalMuat: string;
   cv: Tautan;
 };
 

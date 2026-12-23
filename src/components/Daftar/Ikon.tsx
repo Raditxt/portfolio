@@ -7,6 +7,8 @@ const PATH = {
   ),
   close: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="M5 12l5 5 9-9" />,
+  pause: <path d="M9 6v12M15 6v12" />,
+  play: <path d="M8 5.5v13l10-6.5z" />,
   open: (
     <>
       <path d="M14 4h6v6M20 4l-9 9" />

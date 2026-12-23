@@ -25,6 +25,9 @@
 .sayap { animation: kepak .4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
 @keyframes kepak { to { transform: scaleY(-.6); } }
 
+/* Dijeda pengunjung lewat TombolJeda. */
+.latar.dijeda * { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
   .latar { transition: none; }
   .jatuh, .kelip, .sayap { animation: none; }

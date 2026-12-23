@@ -1,0 +1,30 @@
+.bingkai { position: fixed; inset: 0; width: 100vw; height: 100dvh; touch-action: none; background: var(--obsidian); }
+
+/* Berlatar sendiri: Kamar yang diputar atau diperbesar bisa lewat di belakangnya. Klik dan seret tembus ke Kamar. */
+.hud { position: absolute; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 14px); left: max(16px, env(safe-area-inset-left, 0px)); box-sizing: border-box; max-width: calc(100% - 92px); display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border: 1px solid var(--md-outline-variant); border-radius: var(--shape-md); background: var(--md-surface-container-high); pointer-events: none; }
+.hud img { flex: none; }
+.hud p { margin: 0; }
+
+/* Menutup Kamar sampai siap; HUD tetap di atasnya. */
+.tirai { position: absolute; z-index: 5; inset: 0; margin: 0; display: grid; place-items: center; background: var(--obsidian); color: var(--md-on-surface-variant); transition: opacity .8s, visibility .8s; }
+.bingkai[data-kamar-siap] .tirai { opacity: 0; visibility: hidden; pointer-events: none; }
+/* Label dan tombol sudah terpasang di balik tirai; tanpa ini bisa difokus sebelum terlihat. */
+.bingkai:not([data-kamar-siap]) button { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .tirai { transition: none; } }
+
+@media (max-width: 720px) {
+  .hud { gap: 10px; padding: 6px 12px 6px 6px; transition: opacity .2s; }
+  .hud img { width: 36px; height: 36px; }
+  /* Sheet dari bawah menyisakan sepertiga layar; HUD akan menutupi Label Benda yang difokus. */
+  .bingkai:has(dialog[open]) .hud { opacity: 0; }
+}
+
+/* HP mendatar: Label Skills ada di dekat pojok kiri atas, jadi HUD hanya logo kecil dan nama. */
+@media (max-height: 500px) {
+  .hud { gap: 8px; padding: 4px 10px 4px 4px; }
+  .hud img { width: 28px; height: 28px; }
+  .hud h1 { font-size: 14px; line-height: 20px; }
+  .hud p { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { .hud { transition: none; } }

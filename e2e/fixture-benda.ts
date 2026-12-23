@@ -1,4 +1,4 @@
-import { devices } from "@playwright/test";
+import { devices, type Page, type Route } from "@playwright/test";
 
 // Titik layar tiap Benda saat kamera di HOME. Perbarui kalau HOME atau fokus kamera berubah.
 export const BENDA = [
@@ -24,3 +24,12 @@ export const RAK_GRIMOIRE_SAAT_FOKUS_JENDELA = { desktop: [60, 450], hp: [30, 25
 
 // Latar ikut jam WITA; screenshot acuan diambil di Fase Sore.
 export const JAM_SORE = new Date("2026-12-15T16:00:00+08:00");
+
+/** Cegat berkas JS yang tidak disebut di HTML awal, yaitu Kamar yang dimuat belakangan. */
+export async function tahanBerkasKamar(page: Page, cegat: (route: Route) => Promise<void>) {
+  const html = await (await page.request.get("/")).text();
+  const awal = new Set([...html.matchAll(/<script[^>]+src="([^"?]+)/g)].map((m) => m[1]));
+  await page.route("**/_next/static/**/*.js*", (route) =>
+    awal.has(new URL(route.request().url()).pathname) ? route.continue() : cegat(route),
+  );
+}
