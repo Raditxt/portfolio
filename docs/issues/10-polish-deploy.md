@@ -56,7 +56,7 @@ Sesi preview link (2026-12-23): meta description dan gambar Open Graph.
 
 **Keputusan preview link**
 - Semua metadata dipasang di `src/app/layout.tsx`, jadi `/list` mendapat preview yang sama. `<title>` tetap `Raditxt`; `og:title` memakai `profil.nama`.
-- `metadataBase` ditulis langsung `https://raditxt.vercel.app`, tanpa env var. Akibatnya gambar di preview Vercel menunjuk ke production dan baru muncul setelah deploy production.
+- `metadataBase` ditulis langsung `https://raditxt.vercel.app`, tanpa env var. Di preview Vercel, Next.js mengabaikannya khusus untuk gambar dari konvensi file: `og:image` menunjuk ke alamat preview, sedangkan `og:url` tetap ke production.
 - Gambar memakai konvensi file Next.js: `opengraph-image.png` (1200×630) dan `opengraph-image.alt.txt`. `openGraph.images` sengaja kosong karena akan menimpa file itu.
 - Tag Twitter tidak ditulis; Next.js mengisinya dari data Open Graph.
 
