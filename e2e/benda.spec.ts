@@ -53,6 +53,21 @@ for (const perangkat of ["desktop", "hp"] as const) {
       }
     });
 
+    test("Label dan Close punya area sentuh minimal 44px", async ({ page }) => {
+      await bukaKamar(page);
+      for (const { section } of BENDA) {
+        // Label setinggi 32px; area sentuhnya melebar 6px ke atas dan ke bawah.
+        const kena = await label(page, section).evaluate((el) => {
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return [y - 5.9, y + height + 5.9].map((titik) => el.contains(document.elementFromPoint(x + width / 2, titik)));
+        });
+        expect(kena, section).toEqual([true, true]);
+      }
+      await label(page, "Skills").click();
+      const tutup = (await sheet(page).getByRole("button", { name: "Close" }).boundingBox())!;
+      expect(Math.min(tutup.width, tutup.height)).toBeGreaterThanOrEqual(44);
+    });
+
     test("klik area kosong menutup Sheet dan fokus kembali ke Label", async ({ page }) => {
       await bukaKamar(page);
       await tekan(page, BENDA[0][perangkat]);

@@ -4,7 +4,7 @@
 .handle { display: none; width: 32px; height: 4px; border-radius: 2px; background: var(--md-outline); margin: 12px auto 4px; flex: none; }
 .kepala { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 12px 0 24px; flex: none; }
 .benda { color: var(--md-primary); }
-.tutup { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--md-on-surface-variant); display: inline-grid; place-items: center; cursor: pointer; flex: none; }
+.tutup { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--md-on-surface-variant); display: inline-grid; place-items: center; cursor: pointer; flex: none; }
 .tutup svg { width: 24px; height: 24px; }
 .isi { overflow-y: auto; overscroll-behavior: contain; padding: 8px 24px 32px; display: grid; gap: 16px; align-content: start; }
 

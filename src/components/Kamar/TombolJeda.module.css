@@ -1,0 +1,9 @@
+/* Kiri bawah di desktop dan kanan atas di HP: tidak tertutup Sheet samping, dan tidak menutupi Label di HP. */
+button.jeda { position: absolute; z-index: 4; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid var(--md-outline-variant); border-radius: var(--shape-md); background: var(--md-surface-container-high); color: var(--md-on-surface); cursor: pointer; }
+.jeda svg { width: 20px; height: 20px; }
+
+@media (max-width: 720px) {
+  button.jeda { left: auto; bottom: auto; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 14px); }
+  /* Sama dengan HUD: memberi tempat untuk Label saat Sheet terbuka. */
+  main:has(dialog[open]) button.jeda { visibility: hidden; }
+}

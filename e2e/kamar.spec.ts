@@ -1,9 +1,10 @@
 import { devices, expect, type Page, test } from "@playwright/test";
-import { JAM_SORE } from "./fixture-benda";
+import { JAM_SORE, tahanBerkasKamar } from "./fixture-benda";
 
 // Sinyal siap: atribut data-kamar-siap.
 const SIAP = "[data-kamar-siap]";
-const TOLERANSI = { maxDiffPixelRatio: 0.01 };
+// WebGL software: satu frame bisa ratusan ms, dan membuat ulang baseline butuh dua tangkapan identik.
+const TOLERANSI = { maxDiffPixelRatio: 0.01, timeout: 15_000 };
 
 /** Tunggu damping selesai: dua tangkapan berturut-turut identik. */
 async function screenshotDiam(page: Page): Promise<Buffer> {
@@ -79,5 +80,78 @@ for (const [jam, waktu, warna] of [
     const latar = page.locator("[data-waktu]");
     await expect(latar).toHaveAttribute("data-waktu", waktu);
     await expect(latar).toHaveCSS("background-color", warna);
+  });
+}
+
+test("HUD menampilkan nama sebagai h1, di dalam satu main", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(SIAP).waitFor();
+  await expect(page.getByRole("heading", { level: 1, name: "Raditya Mulya Akbar" })).toBeVisible();
+  await expect(page.getByText("Software engineer · Makassar, Indonesia")).toBeVisible();
+  await expect(page.getByRole("main")).toHaveCount(1);
+});
+
+test("teks muat tampil sampai Kamar siap", async ({ page }) => {
+  // Berkas Kamar ditahan sampai teks muat terlihat.
+  let lepas = () => {};
+  const tertahan = new Promise<void>((selesai) => (lepas = selesai));
+  let diminta = false;
+  await tahanBerkasKamar(page, async (route) => {
+    diminta = true;
+    await tertahan;
+    await route.continue();
+  });
+  await page.goto("/");
+  // Permintaan berkas Kamar menandakan React sudah jalan; sebelum itu teksnya hanya HTML dari server.
+  await expect.poll(() => diminta).toBe(true);
+  const muat = page.getByText("Lighting the lanterns…");
+  await expect(muat).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Raditya Mulya Akbar" })).toBeVisible();
+  lepas();
+  await page.locator(SIAP).waitFor();
+  await expect(muat).toBeHidden();
+});
+
+// Animasi yang masih berjalan di dalam elemen, termasuk pseudo-element.
+const animasiBerjalan = (el: Element) =>
+  el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length;
+
+test("denyut Label berhenti sendiri", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto("/");
+  await page.locator(SIAP).waitFor();
+  const label = page.getByRole("button", { name: "Open About", exact: true });
+  // Nama animasi tetap terbaca setelah selesai, jadi ini membuktikan denyutnya memang terpasang.
+  const denyut = await label.evaluate((el) => getComputedStyle(el.querySelector("span")!, "::after").animationName);
+  expect(denyut).not.toBe("none");
+  await expect.poll(() => label.evaluate(animasiBerjalan), { timeout: 15_000 }).toBe(0);
+});
+
+test("gerakan Latar bisa dijeda dan dilanjutkan", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto("/");
+  await page.locator(SIAP).waitFor();
+  const latar = page.locator("[data-waktu]");
+  expect(await latar.evaluate(animasiBerjalan)).toBeGreaterThan(0);
+  const jeda = page.getByRole("button", { name: "Pause background motion" });
+  const { width, height } = (await jeda.boundingBox())!;
+  expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
+  await jeda.click();
+  await expect.poll(() => latar.evaluate(animasiBerjalan)).toBe(0);
+  await page.getByRole("button", { name: "Resume background motion" }).click();
+  await expect.poll(() => latar.evaluate(animasiBerjalan)).toBeGreaterThan(0);
+});
+
+for (const viewport of [{ width: 844, height: 390 }, { width: 667, height: 375 }]) {
+  test(`HP mendatar ${viewport.width}px: HUD tidak menutupi Label`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await page.locator(SIAP).waitFor();
+    const hud = (await page.locator("header").boundingBox())!;
+    for (const label of await page.getByRole("button", { name: /^Open / }).all()) {
+      const k = (await label.boundingBox())!;
+      const pisah = k.x >= hud.x + hud.width || k.y >= hud.y + hud.height;
+      expect(pisah, (await label.innerText())).toBe(true);
+    }
   });
 }

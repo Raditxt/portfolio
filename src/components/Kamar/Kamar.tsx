@@ -9,8 +9,8 @@ import { ACESFilmicToneMapping, type OrthographicCamera } from "three";
 import { BENDA, type BendaId } from "@/kamar/benda";
 import { intensitasR128 } from "@/kamar/cahaya";
 import { frustumIso, HOME, OFFSET_KAMERA, ZOOM } from "@/kamar/kamera";
-import { PAL } from "@/kamar/palet";
 import { BendaInteraktif, Picking } from "./BendaInteraktif";
+import { Bingkai } from "./Bingkai";
 import { FokusKamera } from "./FokusKamera";
 import { HP } from "./HP";
 import { Jendela } from "./Jendela";
@@ -33,6 +33,7 @@ import { Sheet } from "./Sheet";
 import { Shell } from "./Shell";
 import { TongkatKristal } from "./TongkatKristal";
 import { TongPeti } from "./TongPeti";
+import { TombolJeda } from "./TombolJeda";
 import { useGerakKurang } from "./useGerakKurang";
 
 // Hanya di preview Vercel; di build lain konstan false sehingga Stats tidak masuk bundle.
@@ -80,6 +81,7 @@ export default function Kamar() {
   const [tinggiSheet, setTinggiSheet] = useState(0);
   const label = useRef(new Map<BendaId, HTMLButtonElement | null>());
   const gerakKurang = useGerakKurang();
+  const [latarDijeda, setLatarDijeda] = useState(false);
 
   // Dinaikkan tiap buka/tutup, juga saat memilih lagi Benda yang sama (state `terbuka` tidak berubah).
   const [permintaanFokus, setPermintaanFokus] = useState(0);
@@ -96,12 +98,8 @@ export default function Kamar() {
   const klikCanvas = useCallback((benda: BendaId | null) => (benda ? pilih(benda) : tutup()), [pilih, tutup]);
 
   return (
-    <div
-      aria-label="Raditya's 3D room in a fortress at dusk. Drag to rotate, click an object to open a section."
-      data-kamar-siap={siap ? "" : undefined}
-      style={{ position: "fixed", inset: 0, width: "100vw", height: "100dvh", touchAction: "none", background: PAL.obsidian }}
-    >
-      <Latar />
+    <Bingkai siap={siap}>
+      <Latar dijeda={latarDijeda} />
       <Canvas
         legacy
         orthographic
@@ -188,8 +186,10 @@ export default function Kamar() {
           <Persiapan mulai={mulaiGambar} selesai={tandaiSiap} />
         </PasangBertahap>
       </Canvas>
+      {/* Reduced motion: Latar sudah diam, jadi tidak ada yang perlu dijeda. */}
+      {!gerakKurang && <TombolJeda dijeda={latarDijeda} ubah={() => setLatarDijeda((d) => !d)} />}
       {terbuka && <Sheet benda={terbuka} tutup={tutup} ukur={setTinggiSheet} />}
       {StatsPreview && <StatsPreview />}
-    </div>
+    </Bingkai>
   );
 }

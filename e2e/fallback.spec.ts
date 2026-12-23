@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { tahanBerkasKamar } from "./fixture-benda";
 
 const CATATAN = "This browser can't display the 3D room, so everything is shown as a list.";
 const SECTION = ["About", "Experience", "Projects", "Skills", "Contact"];
@@ -54,4 +55,12 @@ test.describe("hash #daftar", () => {
     await page.locator("[data-kamar-siap]").waitFor();
     await expect(page.locator("#daftar")).toHaveCount(0);
   });
+});
+
+test("berkas Kamar gagal diunduh: Daftar tampil dengan catatan khusus", async ({ page }) => {
+  await tahanBerkasKamar(page, (route) => route.abort());
+  await page.goto("/");
+  await expect(page.locator("#daftar section h2")).toHaveText(SECTION);
+  await expect(page.getByText("The 3D room didn't load, so everything is shown as a list. Reload the page to try again.")).toBeVisible();
+  await expect(page.getByText(CATATAN)).toHaveCount(0);
 });
