@@ -142,9 +142,9 @@ test("gerakan Latar bisa dijeda dan dilanjutkan", async ({ page }) => {
   await expect.poll(() => latar.evaluate(animasiBerjalan)).toBeGreaterThan(0);
 });
 
-for (const viewport of [{ width: 844, height: 390 }, { width: 667, height: 375 }]) {
-  test(`HP mendatar ${viewport.width}px: HUD tidak menutupi Label`, async ({ page }) => {
-    await page.setViewportSize(viewport);
+for (const [width, height] of [[667, 375], [844, 390], [667, 520], [800, 600], [932, 700], [1024, 768], [1024, 834]]) {
+  test(`HUD tidak menutupi Label di ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
     await page.goto("/");
     await page.locator(SIAP).waitFor();
     const hud = (await page.locator("header").boundingBox())!;
