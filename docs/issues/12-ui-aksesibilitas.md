@@ -35,7 +35,9 @@ Sesi 2026-12-23, diputuskan Raditya.
 - Label tetap setinggi 32px dengan area sentuh 44px. Tombol lain dibesarkan dari 40px ke 44px.
 - Tombol jeda ada setelah Label di urutan Tab dan tidak dirender saat reduced motion, karena Latar sudah diam.
 - Baseline `kamar-*`, `fokus-*`, dan `daftar` diperbarui. Batas waktu screenshot `kamar-*` dinaikkan ke 15 detik (sama dengan `fokus-*`), karena 5 detik tidak cukup untuk membuat ulang baseline di WebGL software.
-- HP mendatar (tinggi ≤500px): HUD hanya logo kecil dan nama, supaya tidak menutupi Label Skills.
+- Jendela mendatar yang pendek: HUD dirampingkan supaya tidak menutupi Label Skills. Sampai 1100px (tinggi ≤900px) logonya mengecil; sampai 1020px (tinggi ≤800px) dan di HP mendatar hanya logo kecil dan nama. Rentang 1020px ke bawah baru ditemukan setelah PR #11 live.
+- Belum bersih: lebar 568px mendatar (iPhone SE 2016), HUD masih menimpa sebagian Label Skills.
 - Label dan tombol jeda disembunyikan sampai Kamar siap, supaya tidak bisa difokus di balik tirai.
 - Belum ditangani: kalau berkas Kamar terunduh tetapi penyiapan WebGL tidak pernah selesai, tirai muat tetap tampil.
 - Verifikasi 2026-12-23: Playwright 104 lulus (`--workers=1`), Vitest 104 lulus, lint dan typecheck lulus.
+- Verifikasi perbaikan HUD 2026-12-23: 109 tes Playwright lulus. Dengan `--workers=2`, 8 di antaranya kehabisan waktu; diulang dengan `--workers=1` dan lulus. Pakai `--workers=1` untuk suite penuh.

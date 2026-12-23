@@ -19,10 +19,15 @@
   .bingkai:has(dialog[open]) .hud { opacity: 0; }
 }
 
-/* HP mendatar: Label Skills ada di dekat pojok kiri atas, jadi HUD hanya logo kecil dan nama. */
-@media (max-height: 500px) {
-  .hud { gap: 8px; padding: 4px 10px 4px 4px; }
-  .hud img { width: 28px; height: 28px; }
+/* Jendela mendatar yang pendek: Label Skills ada di dekat pojok kiri atas, jadi HUD dirampingkan. */
+@media (max-width: 1100px) and (max-height: 900px) and (min-aspect-ratio: 7/10), (max-height: 500px) {
+  .hud { gap: 8px; padding: 4px 8px 4px 4px; }
+  .hud img { width: 32px; height: 32px; }
+}
+/* Lebih sempit lagi, Label itu ada di belakang subjudul: sisakan logo kecil dan nama. */
+@media (max-width: 1020px) and (max-height: 800px) and (min-aspect-ratio: 7/10), (max-height: 500px) {
+  .hud { gap: 6px; }
+  .hud img { width: 24px; height: 24px; }
   .hud h1 { font-size: 14px; line-height: 20px; }
   .hud p { display: none; }
 }
