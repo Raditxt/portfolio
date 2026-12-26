@@ -8,24 +8,24 @@ export const project: Project = {
       nama: "Waregos",
       status: "in-use",
       deskripsi:
-        "The management system I built for my own grocery store and use there every day: point of sale (cash, QRIS, and store credit), restocking with moving-average cost and per-batch expiry dates, daily cash closing, and profit reports. It exists to stop the losses small shops usually don't see: expired stock, items that never sell, and cash discrepancies.",
-      stack: ["Fastify", "Prisma", "PostgreSQL", "Next.js", "Turborepo", "Docker"],
+        "A point-of-sale and stock system for my family's grocery store, already in use there while I keep building it. It covers sales (cash, QRIS, and store credit), restocking, expiry dates per batch, and daily cash closing, so expired stock, items that never sell, and cash discrepancies don't go unnoticed.",
+      stack: ["Next.js", "Fastify", "Prisma", "PostgreSQL", "Turborepo", "Docker"],
       repo: { label: "github.com/Raditxt/waregos", href: "https://github.com/Raditxt/waregos" },
     },
     {
       nama: "TahuHak",
       status: "in-development",
       deskripsi:
-        "A free web app that helps Indonesians find the laws that apply to everyday problems, explained in plain language. Answers are assembled from verified legal articles, never made up by AI. The ingestion pipeline for three national regulations (PDF extraction and OCR) is done and tested.",
-      stack: ["TypeScript", "Node.js", "PostgreSQL", "Drizzle", "Vitest", "Next.js"],
+        "A free web app that helps Indonesians find the laws behind everyday problems and read them in plain language, starting with layoffs and severance pay. Answers are assembled from verified articles instead of AI-generated text. Three regulations are ingested so far.",
+      stack: ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Drizzle", "Vitest"],
       repo: { label: "github.com/Raditxt/TahuHak", href: "https://github.com/Raditxt/TahuHak" },
     },
     {
       nama: "Finance Tracker",
       status: "in-development",
       deskripsi:
-        "A personal finance tracker inspired by The Psychology of Money. The REST API and frontend are built separately from scratch: transactions, custom categories, and a monthly savings-rate dashboard.",
-      stack: ["Bun", "Hono", "SQLite", "Svelte 5", "TypeScript"],
+        "A personal finance tracker with its own REST API: transactions, custom categories, and a monthly dashboard with savings rate.",
+      stack: ["TypeScript", "Svelte 5", "Bun", "Hono", "SQLite"],
       repo: {
         label: "github.com/Raditxt/finance-app",
         href: "https://github.com/Raditxt/finance-app",

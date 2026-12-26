@@ -57,17 +57,13 @@ export type Project = {
   daftar: ItemProject[];
 };
 
-export type GrupSkill = { nama: string; item: string[] };
-
-export type Sertifikasi = { nama: string; ringkas: string; bulan: string };
+export type Sertifikasi = { nama: string; bulan: string };
 
 export type Skill = {
   id: "skill";
   judul: string;
-  grup: GrupSkill[];
   penerbitSertifikasi: string;
   sertifikasi: Sertifikasi[];
-  sertifikasiLain: string[];
 };
 
 export type PlatformFreelance = { nama: string; href?: string };

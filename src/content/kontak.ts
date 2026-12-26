@@ -5,7 +5,7 @@ export const kontak: Kontak = {
   id: "kontak",
   judul: "Contact",
   ringkasan: "Open to software engineering internships. Email is the fastest way to reach me.",
-  email: "radityama8@gmail.com",
+  email: "radityamulyaakbar2@gmail.com",
   tautan: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/raditya-mulya-akbar" },
     { label: "GitHub", href: "https://github.com/Raditxt" },

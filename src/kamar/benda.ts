@@ -16,7 +16,7 @@ export const DATA_BENDA: Record<BendaId, DataBenda> = {
   jendela: { nama: "Window", section: "tentang", hot: [-2.1, 4.95, -4.9], offset: [0, 0], fokus: [-2.1, 3.4, -4.6] },
   petaEkspedisi: { nama: "Expedition map", section: "pengalaman", hot: [-4.85, 4.5, 3.0], offset: [14, 0], fokus: [-4.4, 3.4, 3.0] },
   laptop: { nama: "Laptop", section: "project", hot: [1.15, 3.55, -3.95], offset: [14, -24], fokus: [1.15, 2.8, -3.8] },
-  rakGrimoire: { nama: "Grimoire shelf", section: "skill", hot: [-4.5, 4.95, -1.4], offset: [0, 0], fokus: [-4.3, 2.4, -1.4] },
+  rakGrimoire: { nama: "Grimoire shelf", section: "skill", hot: [-4.5, 4.95, -1.4], offset: [24, 0], fokus: [-4.3, 2.4, -1.4] },
   hp: { nama: "Phone", section: "kontak", hot: [-0.1, 2.75, -3.45], offset: [0, 0], fokus: [0.1, 2.5, -3.4] },
 };
 
@@ -28,7 +28,7 @@ export function sectionDariBenda(benda: BendaId): Section["id"] {
 const LEBAR_SHEET = 420;
 const BATAS_HP = 720;
 // Besar Benda saat difokus di layar potret, relatif terhadap Kamar pas-lebar. Sama dengan pembesaran
-// potret: kamera hanya bergeser, tidak memperbesar lagi, supaya Label Benda tinggi (Skills) tetap di layar.
+// potret: kamera hanya bergeser, tidak memperbesar lagi, supaya Label Benda tinggi (Certifications) tetap di layar.
 const ZOOM_FOKUS_POTRET = 1.6;
 
 export function bidikBenda(benda: BendaId, layar: { lebar: number; tinggi: number; tinggiSheet: number }): Bidikan {

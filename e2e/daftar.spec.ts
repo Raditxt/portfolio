@@ -6,7 +6,7 @@ test("Daftar menampilkan lima Section berurutan", async ({ page }) => {
     "About",
     "Experience",
     "Projects",
-    "Skills",
+    "Certifications",
     "Contact",
   ]);
 });
@@ -17,7 +17,20 @@ test("tombol salin di Kontak menyalin email", async ({ page, context }) => {
   await page.getByRole("button", { name: "Copy email" }).click();
   await expect(page.getByRole("button", { name: "email copied" })).toBeVisible();
   const isi = await page.evaluate(() => navigator.clipboard.readText());
-  expect(isi).toBe("radityama8@gmail.com");
+  expect(isi).toBe("radityamulyaakbar2@gmail.com");
+});
+
+test("tiap project menyebut tech stack-nya", async ({ page }) => {
+  await page.goto("/list");
+  const kartu = page.locator("#project article");
+  await expect(kartu).toHaveCount(3);
+  for (const k of await kartu.all()) await expect(k.getByText(/^Built with /)).toBeVisible();
+});
+
+test("Certifications hanya berisi sertifikat, tanpa daftar skill", async ({ page }) => {
+  await page.goto("/list");
+  await expect(page.locator("#skill h3")).toHaveCount(0);
+  await expect(page.getByText("Issued by Dicoding")).toBeVisible();
 });
 
 test("Daftar sama dengan screenshot acuan", async ({ page }) => {
@@ -32,7 +45,7 @@ test("URL versi daftar /list tetap menampilkan daftar (kontrak lamaran)", async 
     "About",
     "Experience",
     "Projects",
-    "Skills",
+    "Certifications",
     "Contact",
   ]);
 });

@@ -9,7 +9,7 @@ function jumlahIsi(s: Section): number {
     case "project":
       return s.daftar.length;
     case "skill":
-      return s.grup.length;
+      return s.sertifikasi.length;
     case "kontak":
       return s.tautan.length + (s.email ? 1 : 0);
   }
