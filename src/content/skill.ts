@@ -1,56 +1,18 @@
 import type { Skill } from "./types";
 
+// Tanpa daftar skill: tech stack disebut di tiap project, tempat skill itu terbukti dipakai.
 export const skill: Skill = {
   id: "skill",
   judul: "Skills",
-  grup: [
-    { nama: "Languages", item: ["TypeScript", "JavaScript", "Python", "SQL"] },
-    {
-      nama: "Backend",
-      item: ["Node.js", "Fastify", "Hono", "Hapi", "REST APIs", "Prisma", "Drizzle"],
-    },
-    { nama: "Frontend", item: ["React", "Next.js", "Svelte", "Tailwind CSS"] },
-    { nama: "Databases", item: ["PostgreSQL", "MySQL", "SQLite"] },
-    {
-      nama: "Tools & infrastructure",
-      item: ["Docker", "Git", "GitHub Actions", "Vitest", "Postman", "Linux (Debian)", "AWS (EC2, S3)"],
-    },
-    { nama: "Networking", item: ["MikroTik", "LAN/WAN"] },
-  ],
   penerbitSertifikasi: "Dicoding",
-  // Nama kursus tetap bahasa Indonesia (nama resmi), dengan ringkasan bahasa Inggris.
   sertifikasi: [
-    {
-      nama: "Belajar Back-End Pemula dengan JavaScript",
-      ringkas: "Back-end fundamentals with JavaScript",
-      bulan: "Jun 2025",
-    },
-    {
-      nama: "Belajar Dasar Pemrograman JavaScript",
-      ringkas: "JavaScript programming fundamentals",
-      bulan: "Jun 2025",
-    },
-    {
-      nama: "Belajar Membuat Front-End Web untuk Pemula",
-      ringkas: "Front-end web fundamentals",
-      bulan: "Dec 2024",
-    },
-    {
-      nama: "Spec-Driven Development dengan Kiro",
-      ringkas: "Spec-driven development with Kiro",
-      bulan: "Jun 2026",
-    },
-    {
-      nama: "Belajar Dasar Cloud dan Gen AI di AWS",
-      ringkas: "Cloud and generative AI fundamentals on AWS",
-      bulan: "Jun 2026",
-    },
-  ],
-  sertifikasiLain: [
-    "Memulai Pemrograman dengan Python",
-    "Belajar Dasar AI",
-    "Prompt Engineering untuk Software Developer",
-    "Belajar Penggunaan Generative AI",
-    "AI Praktis untuk Produktivitas",
+    { nama: "Deep Learning Fundamentals", bulan: "Nov 2026" },
+    { nama: "Spec-Driven Development with Kiro", bulan: "Jun 2026" },
+    { nama: "AWS Cloud and Generative AI Fundamentals", bulan: "Jun 2026" },
+    { nama: "AI Fundamentals", bulan: "Nov 2025" },
+    { nama: "Back-End Development with JavaScript for Beginners", bulan: "Jun 2025" },
+    { nama: "JavaScript Programming Fundamentals", bulan: "Jun 2025" },
+    { nama: "Prompt Engineering for Software Developers", bulan: "Jun 2025" },
+    { nama: "Front-End Web Development for Beginners", bulan: "Dec 2024" },
   ],
 };
