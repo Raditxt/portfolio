@@ -1,8 +1,9 @@
 // Non-modal supaya Kamar tetap bisa diputar.
 import { useEffect, useId, useLayoutEffect, useRef } from "react";
+import d from "@/components/Daftar/Daftar.module.css";
 import { IsiSection } from "@/components/Daftar/IsiSection";
 import { Ikon } from "@/components/Daftar/Ikon";
-import { sections } from "@/content";
+import { profil, sections } from "@/content";
 import { type BendaId, DATA_BENDA, sectionDariBenda } from "@/kamar/benda";
 import s from "./Sheet.module.css";
 
@@ -51,9 +52,16 @@ export function Sheet({ benda, tutup, ukur }: PropsSheet) {
       </div>
       {/* key: ganti Section → gulungan kembali ke atas. */}
       <div key={benda} className={s.isi}>
-        <h2 id={idJudul} className="headline-small">
-          {section.judul}
-        </h2>
+        <div className={d.cardTop}>
+          <h2 id={idJudul} className="headline-small">
+            {section.judul}
+          </h2>
+          {section.id === "tentang" && (
+            <a className={`${d.btn} ${d.tonal} sl`} href={profil.cv.href} target="_blank" rel="noopener">
+              {profil.cv.label}
+            </a>
+          )}
+        </div>
         <IsiSection section={section} />
       </div>
     </dialog>

@@ -39,6 +39,14 @@ for (const perangkat of ["desktop", "hp"] as const) {
       });
     }
 
+    test("CV bisa dibuka dari Section About", async ({ page }) => {
+      await bukaKamar(page);
+      await label(page, "About").click();
+      const cv = sheet(page).getByRole("link", { name: "CV" });
+      await expect(cv).toBeInViewport();
+      await expect(cv).toHaveAttribute("href", "/cv.pdf");
+    });
+
     test("Label tidak bertumpuk dan tidak terpotong", async ({ page }) => {
       await bukaKamar(page);
       const kotak = [];
