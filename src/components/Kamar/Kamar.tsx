@@ -104,7 +104,8 @@ export default function Kamar() {
         legacy
         orthographic
         // Frame pertama menunggu shader; kalau tidak, menggambar memaksa kompilasi selesai di thread utama.
-        frameloop={bisaDigambar ? "always" : "never"}
+        // Sesudahnya hanya digambar saat ada yang berubah: gerak di useFrame harus meminta frame sendiri (useBangunkan).
+        frameloop={bisaDigambar ? "demand" : "never"}
         shadows="percentage"
         dpr={[1, 2]}
         // isolate: z-index Label tidak bersaing dengan Sheet. clip: fokus ke Label di luar layar tidak menggulung canvas.

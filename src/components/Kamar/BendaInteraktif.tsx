@@ -4,9 +4,12 @@ import { type Group, type Object3D, Raycaster, Vector2 } from "three";
 import type { BendaId } from "@/kamar/benda";
 import { adalahSeret } from "@/kamar/seret";
 import { Label } from "./Label";
+import { useBangunkan } from "./useBangunkan";
 import { useGerakKurang } from "./useGerakKurang";
 
 const TINGGI_ANGKAT = 0.12;
+// Jauh di bawah satu piksel.
+const SAMPAI = 0.0005;
 
 type PropsBenda = {
   benda: BendaId;
@@ -21,12 +24,17 @@ type PropsBenda = {
 export function BendaInteraktif({ benda, aktif, buka, setHover, refLabel, children }: PropsBenda) {
   const grup = useRef<Group>(null);
   const gerakKurang = useGerakKurang();
+  const bangunkan = useBangunkan();
+  useEffect(bangunkan, [aktif, bangunkan]);
 
-  useFrame((_, dt) => {
+  useFrame(({ invalidate }, dt) => {
     const posisi = grup.current!.position;
     const tujuan = aktif ? TINGGI_ANGKAT : 0;
+    if (posisi.y === tujuan) return;
+    invalidate();
     // Lerp 0,15 per frame pada 60 fps.
     posisi.y += (tujuan - posisi.y) * (gerakKurang ? 1 : 1 - 0.85 ** (dt * 60));
+    if (Math.abs(tujuan - posisi.y) < SAMPAI) posisi.y = tujuan;
   });
 
   return (
