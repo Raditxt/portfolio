@@ -6,7 +6,7 @@ export const BENDA = [
   // Di HP Kamar terpotong di kiri: Peta di luar layar, hanya Label-nya (ditahan di tepi) yang bisa diklik.
   { nama: "Expedition map", section: "Experience", desktop: [285, 270], hp: null },
   { nama: "Laptop", section: "Projects", desktop: [850, 290], hp: [293, 371] },
-  { nama: "Grimoire shelf", section: "Skills", desktop: [520, 300], hp: [57, 377] },
+  { nama: "Grimoire shelf", section: "Certifications", desktop: [520, 300], hp: [57, 377] },
   { nama: "Phone", section: "Contact", desktop: [785, 278], hp: [247, 361] },
 ] as const;
 

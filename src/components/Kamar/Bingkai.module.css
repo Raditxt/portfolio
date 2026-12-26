@@ -19,7 +19,7 @@
   .bingkai:has(dialog[open]) .hud { opacity: 0; }
 }
 
-/* Jendela mendatar yang pendek: Label Skills ada di dekat pojok kiri atas, jadi HUD dirampingkan. */
+/* Jendela mendatar yang pendek: Label Certifications ada di dekat pojok kiri atas, jadi HUD dirampingkan. */
 @media (max-width: 1100px) and (max-height: 900px) and (min-aspect-ratio: 7/10), (max-height: 500px) {
   .hud { gap: 8px; padding: 4px 8px 4px 4px; }
   .hud img { width: 32px; height: 32px; }

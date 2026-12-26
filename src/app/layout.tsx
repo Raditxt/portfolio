@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://raditxt.vercel.app"),
   title: "Raditxt",
   description:
-    "Computer engineering student in Makassar, Indonesia, looking for a software engineering internship. Explore my projects, skills and experience in a 3D room.",
+    "Computer engineering student in Makassar, Indonesia, looking for a software engineering internship. Explore my projects, experience and certifications in a 3D room.",
   openGraph: {
     type: "website",
     siteName: "Raditxt",

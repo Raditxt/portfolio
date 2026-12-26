@@ -4,7 +4,7 @@ import s from "./Daftar.module.css";
 export function IsiSkill({ section }: { section: Skill }) {
   return (
     <div className={s.group}>
-      <h3 className="title-small muted">Certifications · {section.penerbitSertifikasi}</h3>
+      <p className="body-medium muted">Issued by {section.penerbitSertifikasi}</p>
       <div>
         {section.sertifikasi.map((c) => (
           <div key={c.nama} className={s.cert}>

@@ -71,7 +71,7 @@ for (const perangkat of ["desktop", "hp"] as const) {
         });
         expect(kena, section).toEqual([true, true]);
       }
-      await label(page, "Skills").click();
+      await label(page, "Certifications").click();
       const tutup = (await sheet(page).getByRole("button", { name: "Close" }).boundingBox())!;
       expect(Math.min(tutup.width, tutup.height)).toBeGreaterThanOrEqual(44);
     });
@@ -90,13 +90,13 @@ for (const perangkat of ["desktop", "hp"] as const) {
       await tekan(page, BENDA[0][perangkat]);
       await pastikanSheet(page, "Window", "About");
       await tekan(page, RAK_GRIMOIRE_SAAT_FOKUS_JENDELA[perangkat]);
-      await pastikanSheet(page, "Grimoire shelf", "Skills");
+      await pastikanSheet(page, "Grimoire shelf", "Certifications");
       await expect(sheet(page)).toHaveCount(1);
     });
 
     test("letak Sheet", async ({ page }) => {
       await bukaKamar(page);
-      await label(page, "Skills").click();
+      await label(page, "Certifications").click();
       const kotak = (await sheet(page).boundingBox())!;
       const { width, height } = VIEWPORT[perangkat].viewport;
       if (perangkat === "desktop") {
@@ -113,7 +113,7 @@ for (const perangkat of ["desktop", "hp"] as const) {
       await bukaKamar(page);
       await label(page, "Projects").click();
       await expect(sheet(page)).toBeVisible();
-      await label(page, "Skills").focus();
+      await label(page, "Certifications").focus();
       await page.keyboard.press("Escape");
       await expect(sheet(page)).toHaveCount(0);
       await expect(label(page, "Projects")).toBeFocused();
@@ -160,7 +160,7 @@ test.describe("desktop", () => {
     await page.mouse.move(kotak.x + 40, kotak.y + 16);
     await page.mouse.up();
     // Damping selesai: posisi Label berhenti berubah.
-    const posisi = () => label(page, "Skills").evaluate((el) => el.getBoundingClientRect().x);
+    const posisi = () => label(page, "Certifications").evaluate((el) => el.getBoundingClientRect().x);
     const diam = async () => {
       await expect(async () => {
         const a = await posisi();
@@ -192,10 +192,10 @@ test.describe("desktop", () => {
 
   test("hover mouse mengangkat Benda beserta Label-nya", async ({ page }) => {
     await bukaKamar(page);
-    const awal = (await label(page, "Skills").boundingBox())!.y;
+    const awal = (await label(page, "Certifications").boundingBox())!.y;
     await page.mouse.move(...BENDA[3].desktop);
-    await expect.poll(async () => (await label(page, "Skills").boundingBox())!.y).toBeLessThan(awal - 3);
+    await expect.poll(async () => (await label(page, "Certifications").boundingBox())!.y).toBeLessThan(awal - 3);
     await page.mouse.move(...KOSONG.desktop);
-    await expect.poll(async () => (await label(page, "Skills").boundingBox())!.y).toBeCloseTo(awal, 0);
+    await expect.poll(async () => (await label(page, "Certifications").boundingBox())!.y).toBeCloseTo(awal, 0);
   });
 });

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { tahanBerkasKamar } from "./fixture-benda";
 
 const CATATAN = "This browser can't display the 3D room, so everything is shown as a list.";
-const SECTION = ["About", "Experience", "Projects", "Skills", "Contact"];
+const SECTION = ["About", "Experience", "Projects", "Certifications", "Contact"];
 
 test.describe("tanpa WebGL", () => {
   // Browser tanpa WebGL: getContext memberi null untuk semua konteks webgl.

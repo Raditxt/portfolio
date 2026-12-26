@@ -3,7 +3,7 @@ import type { Skill } from "./types";
 // Tanpa daftar skill: tech stack disebut di tiap project, tempat skill itu terbukti dipakai.
 export const skill: Skill = {
   id: "skill",
-  judul: "Skills",
+  judul: "Certifications",
   penerbitSertifikasi: "Dicoding",
   sertifikasi: [
     { nama: "Deep Learning Fundamentals", bulan: "Nov 2026" },

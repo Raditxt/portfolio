@@ -28,7 +28,7 @@ Desain disetujui. Lanjut ke tahap develop. Sumber acuan utama: prototipe web (`d
 ## Isi (dari CV)
 - Tentang: ringkasan CV, PNUP (Sarjana Terapan Teknik Komputer dan Jaringan, Sep 2023 – Agu 2027, IPK 3,79), SMK Telkom Makassar (2020–2023).
 - Pengalaman: Research Intern di CAIR PNUP (Agu–Des 2026), Asah by Dicoding AI Engineer Cohort (Agu 2026–), Metrotech Digital Asia Junior Web Developer (Mar–Jun 2022).
-- Skill: 8 sertifikasi Dicoding, tanpa daftar skill (dipilih Raditya 26 Des). Tech stack disebut di tiap project.
+- Skill (judul di layar "Certifications"): 8 sertifikasi Dicoding, tanpa daftar skill (dipilih Raditya 26 Des). Tech stack disebut di tiap project.
 - Kontak: radityamulyaakbar2@gmail.com, linkedin.com/in/raditya-mulya-akbar, github.com/Raditxt (nomor HP & alamat sengaja tidak ditampilkan di halaman; nomor HP ada di PDF CV).
 
 ## Belum ada
