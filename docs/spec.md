@@ -32,7 +32,6 @@ Desain disetujui. Lanjut ke tahap develop. Sumber acuan utama: prototipe web (`d
 - Kontak: radityamulyaakbar2@gmail.com, linkedin.com/in/raditya-mulya-akbar, github.com/Raditxt (nomor HP & alamat sengaja tidak ditampilkan di halaman).
 
 ## Belum ada
-- Link repo dan nama asli project (sementara 2 proyek akhir kelas Dicoding).
 - Rincian tugas di Metrotech.
 
 ## Stack
