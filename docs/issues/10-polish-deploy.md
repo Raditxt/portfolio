@@ -9,7 +9,7 @@ Tidak ada fitur baru.
 ## Kriteria selesai
 - [x] Daftar muncul otomatis tanpa WebGL
 - [x] Lighthouse performa ≥ 80 di desktop
-- [ ] Deploy produksi berjalan dan link dibagikan ke LinkedIn
+- [x] Deploy produksi berjalan dan link dipasang di profil LinkedIn
 
 ## Catatan
 Isi saat grilling: keputusan, asumsi, dan seam yang disepakati.
